@@ -104,8 +104,10 @@ Bandit mostró una advertencia repetida sobre un comentario `nosec` que no hací
 | [#2, `demo/fallo-umbral`](https://github.com/PapitaPapita23/proyecto-final-rack01/actions/runs/46703240232) | Error intencional, `>=` | **Fallaron 2 de 25 pruebas y GitHub omitió el trabajo 4** |
 | [#4, `main`](https://github.com/PapitaPapita23/proyecto-final-rack01/actions/runs/46712288105) | Control de las notas | 33 de 33 pruebas correctas |
 | [#6, `main`](https://github.com/PapitaPapita23/proyecto-final-rack01/actions/runs/46720830982) | Control de códigos y del resumen | 37 de 37 pruebas correctas |
+| [#8, `demo/fallo-umbral`](https://github.com/PapitaPapita23/proyecto-final-rack01/actions/runs/46761026597) | El mismo error, en la rama publicada otra vez | **Fallaron las pruebas y GitHub omitió el trabajo 4** |
+| [#9, `main`](https://github.com/PapitaPapita23/proyecto-final-rack01/actions/runs/46761028127) | El mismo código, en la rama publicada otra vez | Los 4 trabajos pasaron, con 37 pruebas |
 
-Las dos primeras ejecuciones tenían 25 pruebas. Las demás se agregaron después.
+Las ejecuciones #1, #2 y #8 tienen 25 pruebas. Las demás se agregaron después. Después de las ejecuciones #1 a #7 se cambiaron los mensajes de los commits y se volvieron a publicar las dos ramas. El código no cambió, pero los commits tienen otros identificadores. Por eso las ejecuciones #1 a #7 muestran los identificadores anteriores.
 
 ## 6. Comparación de prompts
 
@@ -216,4 +218,4 @@ La herramienta de medición está lista y no calcula el KPI si faltan datos. **T
 | Mismos ID en el flujo | `test_flujo_completo_mantiene_los_ids`, `evidencias/p02/`, `evidencias/prueba_tecnica_aislada/` | Comprobado con pruebas técnicas; falta el ticket de P02 |
 | KPI | `kpi/medir.py` | **Sin medir** |
 | Video de respaldo | No se entrega | **No incluido** |
-| Aportes de los integrantes | Anexo del informe | **Los completa el equipo** |
+| Aportes de los integrantes | Sección 7.2 del informe | Incluido: un solo integrante |

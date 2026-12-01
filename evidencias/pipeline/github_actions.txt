@@ -12,4 +12,22 @@ https://github.com/PapitaPapita23/proyecto-final-rack01/actions/runs/46703240232
   success: 2. Control de seguridad 
   success: 3. Validar IaC 
   failure: 1. Pruebas ['Run pytest -v']
-  skipped: 4. Construir y simular el despliegue 
+  skipped: 4. Construir y simular el despliegue
+
+--- Agregado el 2026-12-01, después de volver a publicar las dos ramas ---
+Después de las ejecuciones #1 a #7 se cambiaron los mensajes de los commits y se volvieron a publicar las dos ramas. El código no cambió, pero los commits tienen otros identificadores.
+Las ejecuciones #1 y #2 de arriba muestran los identificadores anteriores.
+
+#8 demo/fallo-umbral 35067d8 push completed -> failure
+https://github.com/PapitaPapita23/proyecto-final-rack01/actions/runs/46761026597
+  success: 3. Validar IaC
+  success: 2. Control de seguridad
+  failure: 1. Pruebas ['Run pytest -v']
+  skipped: 4. Construir y simular el despliegue
+
+#9 main 1a73365 push completed -> success
+https://github.com/PapitaPapita23/proyecto-final-rack01/actions/runs/46761028127
+  success: 3. Validar IaC
+  success: 2. Control de seguridad
+  success: 1. Pruebas
+  success: 4. Construir y simular el despliegue
