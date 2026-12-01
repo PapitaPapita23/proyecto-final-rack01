@@ -1,0 +1,15 @@
+Resultados consultados en la API publica de GitHub: 2026-12-01 12:27:59
+
+#1 main 0807c85 push completed -> success
+https://github.com/PapitaPapita23/proyecto-final-rack01/actions/runs/46703237367
+  success: 3. Validar IaC 
+  success: 2. Control de seguridad 
+  success: 1. Pruebas 
+  success: 4. Construir y simular el despliegue 
+
+#2 demo/fallo-umbral fc2cac1 push completed -> failure
+https://github.com/PapitaPapita23/proyecto-final-rack01/actions/runs/46703240232
+  success: 2. Control de seguridad 
+  success: 3. Validar IaC 
+  failure: 1. Pruebas ['Run pytest -v']
+  skipped: 4. Construir y simular el despliegue 
