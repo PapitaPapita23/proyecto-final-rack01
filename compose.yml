@@ -1,4 +1,7 @@
 # Los puertos solo se publican en este equipo (127.0.0.1): el prototipo no tiene inicio de sesion.
+# Nombre fijo: conserva los mismos volumenes aunque se mueva la carpeta.
+name: proyecto-rack01
+
 services:
   servicio:
     build: .
