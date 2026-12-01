@@ -45,7 +45,7 @@ if not incidentes:
 
 por_id = {i["incidente_id"]: i for i in incidentes}
 elegido = st.sidebar.selectbox("Incidente", list(por_id))
-variante = st.sidebar.radio("Prompt", VARIANTES, index=VARIANTES.index("few_shot"))
+variante = st.sidebar.radio("Prompt", VARIANTES, index=VARIANTES.index("zero_shot"))
 inc = por_id[elegido]
 st.write(f"**{elegido}** · {inc['equipo_id']} · {inc['temperatura_c']} °C · estado **{inc['estado']}**")
 if inc["ficha"]:

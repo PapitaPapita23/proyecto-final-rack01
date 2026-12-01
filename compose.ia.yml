@@ -1,0 +1,24 @@
+# IA local, sin clave. Se usa junto con compose.yml:
+#   docker compose -f compose.yml -f compose.ia.yml up -d
+# Antes hay que descargar los dos modelos en modelos/ (ver README).
+services:
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp@sha256:11db9939fa0e13f9710791550f6f1b9601ebb9a4c70d63b6aae828d69bb82e6f
+    command: ["-m", "/modelos/qwen2.5-1.5b-instruct-q4_k_m.gguf", "--alias", "qwen2.5-1.5b-instruct",
+              "--host", "0.0.0.0", "--port", "8081", "-c", "8192", "--jinja"]
+    ports: ["127.0.0.1:8081:8081"]
+    # La comprobacion de la imagen usa otro puerto; aqui el servidor escucha en el 8081.
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8081/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    volumes: ["./modelos:/modelos:ro"]
+
+  audio:
+    image: ghcr.io/ggml-org/whisper.cpp@sha256:67503c461910b8ad58ce9fabf4242577a33a3bb5858764dbae0332aba5496aa8
+    entrypoint: ["/app/build/bin/whisper-server"]
+    command: ["-m", "/modelos/ggml-small.bin", "--host", "0.0.0.0", "--port", "8082",
+              "--inference-path", "/v1/audio/transcriptions", "-l", "es"]
+    ports: ["127.0.0.1:8082:8082"]
+    volumes: ["./modelos:/modelos:ro"]

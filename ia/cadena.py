@@ -1,5 +1,6 @@
 """Cadena de prompts: extraccion y resumen -> clasificacion -> accion sugerida."""
 import json
+import re
 from pathlib import Path
 from typing import Literal
 
@@ -60,9 +61,23 @@ def extraer(nota: str, incidente: dict, variante: str) -> dict:
     return completar_json(prompt(f"extraccion_{variante}_v1"), entrada)
 
 
-def procesar(nota: str, incidente: dict, variante: str = "few_shot") -> dict:
+def comprobar_nota(nota: str, incidente: dict) -> None:
+    """Rechaza una nota que nombra otro rack u otra temperatura, sin depender del modelo.
+
+    Solo reconoce cifras ('RACK-01', 'rack 1', '31,2 grados'), no numeros en palabras.
+    """
+    racks = {int(n) for n in re.findall(r"\brack[\s-]*(\d+)", nota, re.IGNORECASE)}
+    if racks - {int(incidente["equipo_id"].removeprefix("RACK-"))}:
+        raise ErrorIA(f"La nota menciona otro equipo; el incidente es de {incidente['equipo_id']}")
+    grados = re.findall(r"(\d+(?:[.,]\d+)?)\s*(?:°|grados)", nota, re.IGNORECASE)
+    if any(float(g.replace(",", ".")) != incidente["temperatura_c"] for g in grados):
+        raise ErrorIA(f"La nota menciona otra temperatura; la lectura es {incidente['temperatura_c']} °C")
+
+
+def procesar(nota: str, incidente: dict, variante: str = "zero_shot") -> dict:
     if not incidente.get("ficha"):
         raise ErrorIA("El incidente no tiene ficha: primero debe ejecutarse el bot RPA")
+    comprobar_nota(nota, incidente)
     propuesta = verificar(extraer(nota, incidente, variante), incidente).model_dump(by_alias=True)
     clasificacion = validar(Clasificacion, completar_json(
         prompt("clasificacion_v1"), bloque("incidente", propuesta))).model_dump()

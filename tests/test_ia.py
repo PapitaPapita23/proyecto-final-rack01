@@ -57,3 +57,20 @@ def test_las_variantes_comparten_reglas_y_no_incluyen_la_respuesta():
     zero, few = (cadena.prompt(f"extraccion_{v}_v1") for v in cadena.VARIANTES)
     assert few.startswith(zero)
     assert "RACK-01" not in few and "31" not in few
+
+
+@pytest.mark.parametrize("nota", [
+    "El rack RACK-02 llegó a 31,2 grados.", "El rack 2 llegó a 31.2 °C",
+    "RACK-01 y RACK-02 están calientes", "El rack RACK-01 llegó a 35 grados"])
+def test_nota_contradictoria_se_rechaza_sin_llamar_a_la_ia(monkeypatch, nota):
+    entradas = simular(monkeypatch)
+    with pytest.raises(ErrorIA, match="La nota menciona"):
+        cadena.procesar(nota, INCIDENTE)
+    assert entradas == []
+
+
+@pytest.mark.parametrize("nota", [
+    "El rack RACK-01 llegó a 31,2 grados.", "El rack 01 llegó a 31,2 grados.",
+    "rack 1 a 31.2°", "Hace mucho calor en el laboratorio"])
+def test_nota_coherente_se_acepta(nota):
+    cadena.comprobar_nota(nota, INCIDENTE)

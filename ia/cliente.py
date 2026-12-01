@@ -29,8 +29,8 @@ def _config(nombre: str) -> str:
     return valor
 
 
-def _post(ruta: str, **datos) -> dict:
-    url = _config("IA_URL_BASE").rstrip("/") + ruta
+def _post(ruta: str, base: str | None = None, **datos) -> dict:
+    url = (base or _config("IA_URL_BASE")).rstrip("/") + ruta
     try:
         r = httpx.post(url, headers={"Authorization": f"Bearer {_config('IA_API_KEY')}"},
                        timeout=60, **datos)
@@ -58,7 +58,8 @@ def completar_json(instrucciones: str, entrada: str) -> dict:
 
 
 def transcribir(nombre: str, contenido: bytes) -> str:
-    r = _post("/audio/transcriptions", files={"file": (nombre, contenido)},
+    # IA_URL_AUDIO solo hace falta si el audio usa otro servidor (como en la IA local).
+    r = _post("/audio/transcriptions", os.getenv("IA_URL_AUDIO"), files={"file": (nombre, contenido)},
               data={"model": _config("IA_MODELO_AUDIO"), "language": "es"})
     texto = str(r.get("text", "")).strip()
     if not texto:

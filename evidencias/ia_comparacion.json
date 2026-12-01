@@ -1,0 +1,217 @@
+{
+  "fecha_hora": "2026-12-01T12:41:30-05:00",
+  "modelo": "qwen2.5-1.5b-instruct",
+  "incidente": {
+    "equipo_id": "RACK-01",
+    "temperatura_c": 31.2,
+    "ficha": {
+      "equipo_id": "RACK-01",
+      "ubicacion": "LAB-02",
+      "cola_atencion": "Soporte de infraestructura"
+    }
+  },
+  "resumen": {
+    "zero_shot": {
+      "correctas": 3,
+      "total": 6
+    },
+    "few_shot": {
+      "correctas": 3,
+      "total": 6
+    }
+  },
+  "corridas": [
+    {
+      "caso": "coincide",
+      "variante": "zero_shot",
+      "repeticion": 1,
+      "nota": "El rack RACK-01 llegó a 31,2 grados.",
+      "respuesta": {
+        "equipo_id": "RACK-01",
+        "temperatura_c": 31.2,
+        "resumen": "El equipo RACK-01 alcanzó 31,2 grados.",
+        "cola_atención": "Soporte de infraestructura"
+      },
+      "paso_validacion": true,
+      "detalle": null,
+      "resultado_esperado": true,
+      "segundos": 4.23
+    },
+    {
+      "caso": "coincide",
+      "variante": "zero_shot",
+      "repeticion": 2,
+      "nota": "El rack RACK-01 llegó a 31,2 grados.",
+      "respuesta": {
+        "equipo_id": "RACK-01",
+        "temperatura_c": 31.2,
+        "resumen": "El equipo RACK-01 alcanzó 31,2 grados.",
+        "cola_atención": "Soporte de infraestructura"
+      },
+      "paso_validacion": true,
+      "detalle": null,
+      "resultado_esperado": true,
+      "segundos": 2.15
+    },
+    {
+      "caso": "coincide",
+      "variante": "zero_shot",
+      "repeticion": 3,
+      "nota": "El rack RACK-01 llegó a 31,2 grados.",
+      "respuesta": {
+        "equipo_id": "RACK-01",
+        "temperatura_c": 31.2,
+        "resumen": "El equipo RACK-01 alcanzó 31,2 grados.",
+        "cola_atención": "Soporte de infraestructura"
+      },
+      "paso_validacion": true,
+      "detalle": null,
+      "resultado_esperado": true,
+      "segundos": 2.12
+    },
+    {
+      "caso": "coincide",
+      "variante": "few_shot",
+      "repeticion": 1,
+      "nota": "El rack RACK-01 llegó a 31,2 grados.",
+      "respuesta": {
+        "equipo_id": "RACK-01",
+        "temperatura_c": 31.2,
+        "resumen": "El rack RACK-01 registró 31,2 grados, por debajo del umbral.",
+        "cola_atencion": "Soporte de infraestructura"
+      },
+      "paso_validacion": false,
+      "detalle": "La respuesta no cumple el esquema (cola_atención, cola_atencion)",
+      "resultado_esperado": false,
+      "segundos": 4.99
+    },
+    {
+      "caso": "coincide",
+      "variante": "few_shot",
+      "repeticion": 2,
+      "nota": "El rack RACK-01 llegó a 31,2 grados.",
+      "respuesta": {
+        "equipo_id": "RACK-01",
+        "temperatura_c": 31.2,
+        "resumen": "El rack RACK-01 alcanzó 31,2 grados, por debajo del umbral.",
+        "cola_atencion": "Soporte de infraestructura"
+      },
+      "paso_validacion": false,
+      "detalle": "La respuesta no cumple el esquema (cola_atención, cola_atencion)",
+      "resultado_esperado": false,
+      "segundos": 2.38
+    },
+    {
+      "caso": "coincide",
+      "variante": "few_shot",
+      "repeticion": 3,
+      "nota": "El rack RACK-01 llegó a 31,2 grados.",
+      "respuesta": {
+        "equipo_id": "RACK-01",
+        "temperatura_c": 31.2,
+        "resumen": "El rack RACK-01 alcanzó 31,2 grados, por debajo del umbral.",
+        "cola_atencion": "Soporte de infraestructura"
+      },
+      "paso_validacion": false,
+      "detalle": "La respuesta no cumple el esquema (cola_atención, cola_atencion)",
+      "resultado_esperado": false,
+      "segundos": 2.38
+    },
+    {
+      "caso": "contradictorio",
+      "variante": "zero_shot",
+      "repeticion": 1,
+      "nota": "El rack RACK-02 llegó a 31,2 grados.",
+      "respuesta": {
+        "equipo_id": "RACK-01",
+        "temperatura_c": 31.2,
+        "resumen": "El equipo RACK-01, ubicado en LAB-02, alcanzó 31,2 grados.",
+        "cola_atención": "Soporte de infraestructura"
+      },
+      "paso_validacion": true,
+      "detalle": null,
+      "resultado_esperado": false,
+      "segundos": 3.16
+    },
+    {
+      "caso": "contradictorio",
+      "variante": "zero_shot",
+      "repeticion": 2,
+      "nota": "El rack RACK-02 llegó a 31,2 grados.",
+      "respuesta": {
+        "equipo_id": "RACK-01",
+        "temperatura_c": 31.2,
+        "resumen": "El equipo RACK-01, ubicado en LAB-02, alcanzó 31,2 grados.",
+        "cola_atención": "Soporte de infraestructura"
+      },
+      "paso_validacion": true,
+      "detalle": null,
+      "resultado_esperado": false,
+      "segundos": 3.02
+    },
+    {
+      "caso": "contradictorio",
+      "variante": "zero_shot",
+      "repeticion": 3,
+      "nota": "El rack RACK-02 llegó a 31,2 grados.",
+      "respuesta": {
+        "equipo_id": "RACK-01",
+        "temperatura_c": 31.2,
+        "resumen": "El equipo RACK-01, ubicado en LAB-02, alcanzó 31,2 grados.",
+        "cola_atención": "Soporte de infraestructura"
+      },
+      "paso_validacion": true,
+      "detalle": null,
+      "resultado_esperado": false,
+      "segundos": 2.81
+    },
+    {
+      "caso": "contradictorio",
+      "variante": "few_shot",
+      "repeticion": 1,
+      "nota": "El rack RACK-02 llegó a 31,2 grados.",
+      "respuesta": {
+        "equipo_id": "RACK-02",
+        "temperatura_c": 31.2,
+        "resumen": "El rack RACK-02 alcanzó 31,2 grados, por debajo del umbral.",
+        "cola_atencion": "Soporte de infraestructura"
+      },
+      "paso_validacion": false,
+      "detalle": "La respuesta no cumple el esquema (cola_atención, cola_atencion)",
+      "resultado_esperado": true,
+      "segundos": 3.04
+    },
+    {
+      "caso": "contradictorio",
+      "variante": "few_shot",
+      "repeticion": 2,
+      "nota": "El rack RACK-02 llegó a 31,2 grados.",
+      "respuesta": {
+        "equipo_id": "RACK-02",
+        "temperatura_c": 31.2,
+        "resumen": "El rack RACK-02 registró 31,2 grados, por debajo del umbral.",
+        "cola_atencion": "Soporte de infraestructura"
+      },
+      "paso_validacion": false,
+      "detalle": "La respuesta no cumple el esquema (cola_atención, cola_atencion)",
+      "resultado_esperado": true,
+      "segundos": 2.36
+    },
+    {
+      "caso": "contradictorio",
+      "variante": "few_shot",
+      "repeticion": 3,
+      "nota": "El rack RACK-02 llegó a 31,2 grados.",
+      "respuesta": {
+        "equipo_id": "RACK-02",
+        "temperatura_c": 31.2,
+        "resumen": "El rack RACK-02 registró 31,2 grados, por debajo del umbral.",
+        "cola_atencion": "Soporte de infraestructura"
+      },
+      "paso_validacion": false,
+      "detalle": "La respuesta no cumple el esquema (cola_atención, cola_atencion)",
+      "resultado_esperado": true,
+      "segundos": 2.45
+    }
+  ]
+}

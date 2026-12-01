@@ -1,0 +1,28 @@
+{
+  "fecha_hora": "2026-12-01T12:42:50-05:00",
+  "modelo": "qwen2.5-1.5b-instruct",
+  "variante": "zero_shot",
+  "aclaracion": "Prueba con notas escritas y datos fijos del caso. No usa INC-001 ni la nota de voz del equipo.",
+  "pruebas": [
+    {
+      "nota": "El rack 01 llegó a 31,2 grados.",
+      "resultado": {
+        "propuesta": {
+          "equipo_id": "RACK-01",
+          "temperatura_c": 31.2,
+          "resumen": "El equipo RACK-01 alcanzó 31,2 grados.",
+          "cola_atención": "Soporte de infraestructura"
+        },
+        "clasificacion": {
+          "prioridad": "media",
+          "motivo": "El equipo RACK-01 alcanzó 31,2 grados."
+        },
+        "accion_sugerida": "Revisar y ajustar el sistema de refrigeración del equipo RACK-01."
+      }
+    },
+    {
+      "nota": "El rack RACK-02 llegó a 31,2 grados.",
+      "rechazada_antes_de_la_ia": "La nota menciona otro equipo; el incidente es de RACK-01"
+    }
+  ]
+}

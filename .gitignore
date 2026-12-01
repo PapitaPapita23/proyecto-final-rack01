@@ -9,3 +9,4 @@ rpa/salidas/
 *.tfstate*
 infra/generado/
 entrega/
+modelos/
