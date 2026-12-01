@@ -1,0 +1,217 @@
+{
+  "aviso": "Copia aislada. La decision la tomo un script (Prueba automatica). No es el KPI, ni P02, ni una aprobacion humana.",
+  "incidentes": [
+    {
+      "incidente_id": "INC-003",
+      "lectura_id": "LEC-20261201-135454-335341",
+      "equipo_id": "RACK-01",
+      "temperatura_c": 31.2,
+      "detectado_en": "2026-12-01T13:54:54.520-05:00",
+      "estado": "TICKET_CREADO",
+      "ficha": {
+        "equipo_id": "RACK-01",
+        "ubicacion": "LAB-02",
+        "cola_atencion": "Soporte de infraestructura"
+      },
+      "propuesta": {
+        "equipo_id": "RACK-01",
+        "temperatura_c": 31.2,
+        "resumen": "El equipo RACK-01 alcanzó 31,2 grados.",
+        "cola_atención": "Soporte de infraestructura"
+      },
+      "ticket": {
+        "ticket_id": "TCK-003",
+        "creado_en": "2026-12-01T13:55:14.729-05:00",
+        "incidente_id": "INC-003",
+        "lectura_id": "LEC-20261201-135454-335341",
+        "equipo_id": "RACK-01",
+        "temperatura_c": 31.2,
+        "resumen": "El equipo RACK-01 alcanzó 31,2 grados.",
+        "cola_atención": "Soporte de infraestructura",
+        "ubicacion": "LAB-02"
+      }
+    },
+    {
+      "incidente_id": "INC-002",
+      "lectura_id": "LEC-20261201-135426-379432",
+      "equipo_id": "RACK-01",
+      "temperatura_c": 31.2,
+      "detectado_en": "2026-12-01T13:54:26.592-05:00",
+      "estado": "TICKET_CREADO",
+      "ficha": {
+        "equipo_id": "RACK-01",
+        "ubicacion": "LAB-02",
+        "cola_atencion": "Soporte de infraestructura"
+      },
+      "propuesta": {
+        "equipo_id": "RACK-01",
+        "temperatura_c": 31.2,
+        "resumen": "El equipo RACK-01 alcanzó 31,2 grados.",
+        "cola_atención": "Soporte de infraestructura"
+      },
+      "ticket": {
+        "ticket_id": "TCK-002",
+        "creado_en": "2026-12-01T13:54:44.906-05:00",
+        "incidente_id": "INC-002",
+        "lectura_id": "LEC-20261201-135426-379432",
+        "equipo_id": "RACK-01",
+        "temperatura_c": 31.2,
+        "resumen": "El equipo RACK-01 alcanzó 31,2 grados.",
+        "cola_atención": "Soporte de infraestructura",
+        "ubicacion": "LAB-02"
+      }
+    },
+    {
+      "incidente_id": "INC-001",
+      "lectura_id": "LEC-20261201-135356-710603",
+      "equipo_id": "RACK-01",
+      "temperatura_c": 31.2,
+      "detectado_en": "2026-12-01T13:53:56.920-05:00",
+      "estado": "TICKET_CREADO",
+      "ficha": {
+        "equipo_id": "RACK-01",
+        "ubicacion": "LAB-02",
+        "cola_atencion": "Soporte de infraestructura"
+      },
+      "propuesta": {
+        "equipo_id": "RACK-01",
+        "temperatura_c": 31.2,
+        "resumen": "El equipo RACK-01 alcanzó 31,2 grados.",
+        "cola_atención": "Soporte de infraestructura"
+      },
+      "ticket": {
+        "ticket_id": "TCK-001",
+        "creado_en": "2026-12-01T13:54:17.466-05:00",
+        "incidente_id": "INC-001",
+        "lectura_id": "LEC-20261201-135356-710603",
+        "equipo_id": "RACK-01",
+        "temperatura_c": 31.2,
+        "resumen": "El equipo RACK-01 alcanzó 31,2 grados.",
+        "cola_atención": "Soporte de infraestructura",
+        "ubicacion": "LAB-02"
+      }
+    }
+  ],
+  "eventos": [
+    {
+      "num": 1,
+      "fecha_hora": "2026-12-01T13:53:56.921-05:00",
+      "incidente_id": "INC-001",
+      "equipo_id": "RACK-01",
+      "tipo": "INCIDENTE_ABIERTO",
+      "detalle": "LEC-20261201-135356-710603: 31.2 °C supera 30.0 °C"
+    },
+    {
+      "num": 2,
+      "fecha_hora": "2026-12-01T13:53:58.608-05:00",
+      "incidente_id": "INC-001",
+      "equipo_id": "RACK-01",
+      "tipo": "FICHA_RPA",
+      "detalle": "LAB-02 / Soporte de infraestructura"
+    },
+    {
+      "num": 3,
+      "fecha_hora": "2026-12-01T13:54:06.527-05:00",
+      "incidente_id": "INC-001",
+      "equipo_id": "RACK-01",
+      "tipo": "PROPUESTA_IA",
+      "detalle": "El equipo RACK-01 alcanzó 31,2 grados."
+    },
+    {
+      "num": 4,
+      "fecha_hora": "2026-12-01T13:54:17.444-05:00",
+      "incidente_id": "INC-001",
+      "equipo_id": "RACK-01",
+      "tipo": "APROBADO",
+      "detalle": "Decisión de Prueba automática"
+    },
+    {
+      "num": 5,
+      "fecha_hora": "2026-12-01T13:54:17.467-05:00",
+      "incidente_id": "INC-001",
+      "equipo_id": "RACK-01",
+      "tipo": "TICKET_CREADO",
+      "detalle": "TCK-001"
+    },
+    {
+      "num": 6,
+      "fecha_hora": "2026-12-01T13:54:26.592-05:00",
+      "incidente_id": "INC-002",
+      "equipo_id": "RACK-01",
+      "tipo": "INCIDENTE_ABIERTO",
+      "detalle": "LEC-20261201-135426-379432: 31.2 °C supera 30.0 °C"
+    },
+    {
+      "num": 7,
+      "fecha_hora": "2026-12-01T13:54:28.111-05:00",
+      "incidente_id": "INC-002",
+      "equipo_id": "RACK-01",
+      "tipo": "FICHA_RPA",
+      "detalle": "LAB-02 / Soporte de infraestructura"
+    },
+    {
+      "num": 8,
+      "fecha_hora": "2026-12-01T13:54:35.813-05:00",
+      "incidente_id": "INC-002",
+      "equipo_id": "RACK-01",
+      "tipo": "PROPUESTA_IA",
+      "detalle": "El equipo RACK-01 alcanzó 31,2 grados."
+    },
+    {
+      "num": 9,
+      "fecha_hora": "2026-12-01T13:54:44.893-05:00",
+      "incidente_id": "INC-002",
+      "equipo_id": "RACK-01",
+      "tipo": "APROBADO",
+      "detalle": "Decisión de Prueba automática"
+    },
+    {
+      "num": 10,
+      "fecha_hora": "2026-12-01T13:54:44.907-05:00",
+      "incidente_id": "INC-002",
+      "equipo_id": "RACK-01",
+      "tipo": "TICKET_CREADO",
+      "detalle": "TCK-002"
+    },
+    {
+      "num": 11,
+      "fecha_hora": "2026-12-01T13:54:54.520-05:00",
+      "incidente_id": "INC-003",
+      "equipo_id": "RACK-01",
+      "tipo": "INCIDENTE_ABIERTO",
+      "detalle": "LEC-20261201-135454-335341: 31.2 °C supera 30.0 °C"
+    },
+    {
+      "num": 12,
+      "fecha_hora": "2026-12-01T13:54:55.987-05:00",
+      "incidente_id": "INC-003",
+      "equipo_id": "RACK-01",
+      "tipo": "FICHA_RPA",
+      "detalle": "LAB-02 / Soporte de infraestructura"
+    },
+    {
+      "num": 13,
+      "fecha_hora": "2026-12-01T13:55:03.872-05:00",
+      "incidente_id": "INC-003",
+      "equipo_id": "RACK-01",
+      "tipo": "PROPUESTA_IA",
+      "detalle": "El equipo RACK-01 alcanzó 31,2 grados."
+    },
+    {
+      "num": 14,
+      "fecha_hora": "2026-12-01T13:55:14.716-05:00",
+      "incidente_id": "INC-003",
+      "equipo_id": "RACK-01",
+      "tipo": "APROBADO",
+      "detalle": "Decisión de Prueba automática"
+    },
+    {
+      "num": 15,
+      "fecha_hora": "2026-12-01T13:55:14.730-05:00",
+      "incidente_id": "INC-003",
+      "equipo_id": "RACK-01",
+      "tipo": "TICKET_CREADO",
+      "detalle": "TCK-003"
+    }
+  ]
+}
