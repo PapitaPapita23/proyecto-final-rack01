@@ -61,24 +61,32 @@ def extraer(nota: str, incidente: dict, variante: str) -> dict:
     return completar_json(prompt(f"extraccion_{variante}_v1"), entrada)
 
 
-def comprobar_nota(nota: str, incidente: dict) -> None:
-    """Rechaza una nota que nombra otro rack u otra temperatura, sin depender del modelo.
+def comprobar_texto(texto: str, incidente: dict, origen: str = "La nota") -> None:
+    """Rechaza un texto con otro rack, otra temperatura o un codigo desconocido (RAG-01).
+
+    Se usa con la nota y con el resumen de la IA. No depende del modelo.
 
     Solo reconoce cifras ('RACK-01', 'rack 1', '31,2 grados'), no numeros en palabras.
     """
-    racks = {int(n) for n in re.findall(r"\brack[\s-]*(\d+)", nota, re.IGNORECASE)}
+    racks = {int(n) for n in re.findall(r"\brack[\s-]*(\d+)", texto, re.IGNORECASE)}
     if racks - {int(incidente["equipo_id"].removeprefix("RACK-"))}:
-        raise ErrorIA(f"La nota menciona otro equipo; el incidente es de {incidente['equipo_id']}")
-    grados = re.findall(r"(\d+(?:[.,]\d+)?)\s*(?:°|grados)", nota, re.IGNORECASE)
+        raise ErrorIA(f"{origen} menciona otro equipo; el incidente es de {incidente['equipo_id']}")
+    codigos = {c.upper() for c in re.findall(r"\b[A-Za-z]+-\d+\b", texto)}
+    conocidos = {incidente["equipo_id"], incidente["ficha"]["ubicacion"].upper()}
+    desconocidos = sorted(c for c in codigos - conocidos if not c.startswith("RACK-"))
+    if desconocidos:
+        raise ErrorIA(f"{origen} menciona un código desconocido: {', '.join(desconocidos)}")
+    grados = re.findall(r"(\d+(?:[.,]\d+)?)\s*(?:°|grados)", texto, re.IGNORECASE)
     if any(float(g.replace(",", ".")) != incidente["temperatura_c"] for g in grados):
-        raise ErrorIA(f"La nota menciona otra temperatura; la lectura es {incidente['temperatura_c']} °C")
+        raise ErrorIA(f"{origen} menciona otra temperatura; la lectura es {incidente['temperatura_c']} °C")
 
 
 def procesar(nota: str, incidente: dict, variante: str = "zero_shot") -> dict:
     if not incidente.get("ficha"):
         raise ErrorIA("El incidente no tiene ficha: primero debe ejecutarse el bot RPA")
-    comprobar_nota(nota, incidente)
+    comprobar_texto(nota, incidente)
     propuesta = verificar(extraer(nota, incidente, variante), incidente).model_dump(by_alias=True)
+    comprobar_texto(propuesta["resumen"], incidente, "El resumen de la IA")
     clasificacion = validar(Clasificacion, completar_json(
         prompt("clasificacion_v1"), bloque("incidente", propuesta))).model_dump()
     accion = validar(Accion, completar_json(

@@ -57,10 +57,14 @@ def completar_json(instrucciones: str, entrada: str) -> dict:
     return datos
 
 
+# Da contexto sobre las palabras del caso, sin incluir el numero del rack ni la temperatura.
+VOCABULARIO = "Nota de voz sobre un rack del laboratorio. Los equipos se llaman rack y un número. Temperatura en grados."
+
+
 def transcribir(nombre: str, contenido: bytes) -> str:
     # IA_URL_AUDIO solo hace falta si el audio usa otro servidor (como en la IA local).
     r = _post("/audio/transcriptions", os.getenv("IA_URL_AUDIO"), files={"file": (nombre, contenido)},
-              data={"model": _config("IA_MODELO_AUDIO"), "language": "es"})
+              data={"model": _config("IA_MODELO_AUDIO"), "language": "es", "prompt": VOCABULARIO})
     texto = str(r.get("text", "")).strip()
     if not texto:
         raise ErrorIA("La transcripción llegó vacía")

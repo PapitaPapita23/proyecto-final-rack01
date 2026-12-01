@@ -61,7 +61,8 @@ def test_las_variantes_comparten_reglas_y_no_incluyen_la_respuesta():
 
 @pytest.mark.parametrize("nota", [
     "El rack RACK-02 llegó a 31,2 grados.", "El rack 2 llegó a 31.2 °C",
-    "RACK-01 y RACK-02 están calientes", "El rack RACK-01 llegó a 35 grados"])
+    "RACK-01 y RACK-02 están calientes", "El rack RACK-01 llegó a 35 grados",
+    "El RAG-01 llegó a 31,2 grados."])
 def test_nota_contradictoria_se_rechaza_sin_llamar_a_la_ia(monkeypatch, nota):
     entradas = simular(monkeypatch)
     with pytest.raises(ErrorIA, match="La nota menciona"):
@@ -71,6 +72,15 @@ def test_nota_contradictoria_se_rechaza_sin_llamar_a_la_ia(monkeypatch, nota):
 
 @pytest.mark.parametrize("nota", [
     "El rack RACK-01 llegó a 31,2 grados.", "El rack 01 llegó a 31,2 grados.",
-    "rack 1 a 31.2°", "Hace mucho calor en el laboratorio"])
+    "rack 1 a 31.2°", "Hace mucho calor en el laboratorio",
+    "El RACK-01 de LAB-02 llegó a 31,2 grados"])
 def test_nota_coherente_se_acepta(nota):
-    cadena.comprobar_nota(nota, INCIDENTE)
+    cadena.comprobar_texto(nota, INCIDENTE)
+
+
+@pytest.mark.parametrize("resumen", ["El RAG-01 alcanzó 31,2 grados.", "El RACK-02 alcanzó 31,2 grados."])
+def test_resumen_incorrecto_de_la_ia_se_rechaza(monkeypatch, resumen):
+    entradas = simular(monkeypatch, BUENA | {"resumen": resumen})
+    with pytest.raises(ErrorIA, match="El resumen de la IA menciona"):
+        cadena.procesar("Hace calor en el laboratorio", INCIDENTE)
+    assert len(entradas) == 1

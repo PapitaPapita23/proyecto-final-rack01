@@ -130,7 +130,7 @@ El bot termina con código 2 cuando registra una excepción. Es lo esperado.
 
 Hace 12 llamadas: 2 casos × 2 variantes × 3 repeticiones. Guarda las respuestas en `evidencias/ia_comparacion.json`. El caso contradictorio es correcto cuando la validación lo **rechaza**. Lean también cada respuesta, porque puede rechazarse por otro motivo. La comparación reemplaza el archivo anterior.
 
-El chatbot usa zero-shot por defecto. Antes de llamar a la IA, el código rechaza las notas que mencionan **con cifras** otro rack u otra temperatura. No reconoce números escritos con palabras.
+El chatbot usa zero-shot por defecto. Antes de llamar a la IA, el código rechaza las notas que mencionan **con cifras** otro rack u otra temperatura, o un código desconocido. También revisa el resumen que devuelve la IA. No reconoce números escritos con palabras.
 
 ## Medir el KPI
 
@@ -150,6 +150,14 @@ Para cada caso automatizado generen una lectura nueva, completen el flujo con la
 ```powershell
 .\.venv\Scripts\python kpi/medir.py calcular
 ```
+
+**Asistente para los casos automatizados.** Hace los pasos técnicos, abre n8n y espera a que una persona decida. Si se crea el ticket, guarda el tiempo. Tarda menos que usar cada pantalla a mano, así que indiquen en el informe que midieron con este asistente:
+
+```powershell
+.\.venv\Scripts\python scripts/caso_automatizado.py
+```
+
+Por defecto usa una voz sintética. Para usar su propia nota, agreguen `--audio ruta\nota.wav`.
 
 No editen los tiempos a mano: `kpi/mediciones.csv` es la evidencia.
 
