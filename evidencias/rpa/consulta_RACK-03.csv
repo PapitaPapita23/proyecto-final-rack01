@@ -1,2 +1,2 @@
 ﻿fecha_hora,incidente_id,equipo_id,ubicacion,cola_atencion,estado,motivo
-2026-12-01T11:33:43-05:00,,RACK-03,,,EXCEPCION,Ficha incompleta de RACK-03: falta cola_atencion
+2026-12-01T12:20:02-05:00,,RACK-03,,,EXCEPCION,Ficha incompleta de RACK-03: falta cola_atencion

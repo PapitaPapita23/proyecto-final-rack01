@@ -1,64 +1,64 @@
 [
   {
-    "lectura_id": "LEC-20261201-113428-213581",
+    "lectura_id": "LEC-20261201-122004-321246",
     "equipo_id": "RACK-01",
     "temperatura_c": 27.0,
-    "fecha_hora": "2026-12-01T11:34:28.213000-05:00",
-    "recibida_en": "2026-12-01T11:34:28.473-05:00",
+    "fecha_hora": "2026-12-01T12:20:04.321000-05:00",
+    "recibida_en": "2026-12-01T12:20:04.514-05:00",
     "alerta": false,
     "incidente_id": null
   },
   {
-    "lectura_id": "LEC-20261201-113338-612482",
+    "lectura_id": "LEC-20261201-121958-996117",
     "equipo_id": "RACK-99",
     "temperatura_c": 31.2,
-    "fecha_hora": "2026-12-01T11:33:38.612000-05:00",
-    "recibida_en": "2026-12-01T11:33:38.993-05:00",
+    "fecha_hora": "2026-12-01T12:19:58.996000-05:00",
+    "recibida_en": "2026-12-01T12:19:59.227-05:00",
     "alerta": true,
     "incidente_id": "INC-002"
   },
   {
-    "lectura_id": "LEC-20261201-113324-309756",
+    "lectura_id": "LEC-20261201-121955-026156",
     "equipo_id": "RACK-01",
     "temperatura_c": 31.2,
-    "fecha_hora": "2026-12-01T11:33:24.309000-05:00",
-    "recibida_en": "2026-12-01T11:33:24.565-05:00",
+    "fecha_hora": "2026-12-01T12:19:55.026000-05:00",
+    "recibida_en": "2026-12-01T12:19:55.235-05:00",
     "alerta": true,
     "incidente_id": "INC-001"
   },
   {
-    "lectura_id": "LEC-20261201-113322-691320",
+    "lectura_id": "LEC-20261201-121953-831617",
     "equipo_id": "RACK-01",
     "temperatura_c": 30.0,
-    "fecha_hora": "2026-12-01T11:33:22.691000-05:00",
-    "recibida_en": "2026-12-01T11:33:22.896-05:00",
+    "fecha_hora": "2026-12-01T12:19:53.831000-05:00",
+    "recibida_en": "2026-12-01T12:19:54.019-05:00",
     "alerta": false,
     "incidente_id": null
   },
   {
-    "lectura_id": "LEC-20261201-113321-418296",
+    "lectura_id": "LEC-20261201-121952-616298",
     "equipo_id": "RACK-01",
     "temperatura_c": 29.5,
-    "fecha_hora": "2026-12-01T11:33:21.418000-05:00",
-    "recibida_en": "2026-12-01T11:33:21.684-05:00",
+    "fecha_hora": "2026-12-01T12:19:52.616000-05:00",
+    "recibida_en": "2026-12-01T12:19:52.825-05:00",
     "alerta": false,
     "incidente_id": null
   },
   {
-    "lectura_id": "LEC-20261201-113320-122656",
+    "lectura_id": "LEC-20261201-121951-399399",
     "equipo_id": "RACK-01",
     "temperatura_c": 27.0,
-    "fecha_hora": "2026-12-01T11:33:20.122000-05:00",
-    "recibida_en": "2026-12-01T11:33:20.394-05:00",
+    "fecha_hora": "2026-12-01T12:19:51.399000-05:00",
+    "recibida_en": "2026-12-01T12:19:51.607-05:00",
     "alerta": false,
     "incidente_id": null
   },
   {
-    "lectura_id": "LEC-20261201-113318-384301",
+    "lectura_id": "LEC-20261201-121950-144946",
     "equipo_id": "RACK-01",
     "temperatura_c": 26.8,
-    "fecha_hora": "2026-12-01T11:33:18.384000-05:00",
-    "recibida_en": "2026-12-01T11:33:19.051-05:00",
+    "fecha_hora": "2026-12-01T12:19:50.144000-05:00",
+    "recibida_en": "2026-12-01T12:19:50.385-05:00",
     "alerta": false,
     "incidente_id": null
   }

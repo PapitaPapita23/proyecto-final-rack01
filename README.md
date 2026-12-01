@@ -20,7 +20,6 @@ Sensor simulado --HTTP--> Servicio + SQLite --> Tablero
 | Sensor, bot, chatbot y KPI | Python 3.13 y Google Chrome (para Edge: `RPA_NAVEGADOR=msedge`) |
 | IA y audio | Clave de una API compatible con OpenAI que ofrezca chat y transcripción |
 | Pipeline | Repositorio en GitHub |
-| Validar la IaC en local (opcional) | OpenTofu 1.6 o superior |
 
 ## Instalación (PowerShell)
 
@@ -132,13 +131,18 @@ No editen los tiempos a mano: `kpi/mediciones.csv` es la evidencia.
 
 En GitHub, `.github/workflows/ci.yml` ejecuta las pruebas, Bandit y la validación de OpenTofu. **Solo si todo pasa**, construye la imagen y simula el despliegue. La rama `demo/fallo-umbral` cambia `>` por `>=`: la prueba de 30 °C falla y el despliegue se omite.
 
-Tarea repetible (Git Bash o Linux, con Docker):
+El pipeline local ejecuta esas mismas etapas con Docker, también la imagen, OpenTofu y el despliegue simulado. Se detiene en la primera falla.
 
-```bash
-docker build -t rack01-servicio:local . && bash scripts/desplegar_simulado.sh
+Tarea repetible, con Docker en ejecución:
+
+```powershell
+docker build -t rack01-servicio:local .
+```
+```powershell
+.\.venv\Scripts\python scripts/desplegar_simulado.py
 ```
 
-Validación de la IaC, dentro de `infra/`:
+El pipeline usa OpenTofu desde su imagen oficial. Si prefieren instalarlo, pueden validar la IaC dentro de `infra/`:
 
 ```bash
 tofu fmt -check && tofu init && tofu validate && tofu plan

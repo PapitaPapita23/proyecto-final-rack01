@@ -57,4 +57,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t rack01-servicio:${{ github.sha }} .
-      - run: bash scripts/desplegar_simulado.sh rack01-servicio:${{ github.sha }}
+      - run: python3 scripts/desplegar_simulado.py rack01-servicio:${{ github.sha }}

@@ -1,0 +1,17 @@
+# 2026-12-01 12:20:25
+$ docker --version; docker compose version
+Docker version 29.10.1, build c48360f
+Docker Compose version v5.8.1
+
+$ docker compose ps
+NAME                         IMAGE                   STATUS                    PORTS
+proyecto-rack01-n8n-1        n8nio/n8n:2.50.5        Up 4 minutes              127.0.0.1:5678->5678/tcp
+proyecto-rack01-servicio-1   rack01-servicio:local   Up 16 seconds (healthy)   127.0.0.1:8000->8000/tcp
+
+$ docker compose exec servicio id
+uid=1000(app) gid=1000(app) groups=1000(app)
+
+$ n8n consulta http://servicio:8000/salud por la red de Compose
+{"estado":"ok","umbral_c":30.0,"zona_horaria":"America/Lima"}
+
+Lecturas antes de reiniciar el servicio: 7. Despues: 7.

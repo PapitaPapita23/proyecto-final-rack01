@@ -1,9 +1,9 @@
 {
   "respuesta": {
-    "lectura_id": "LEC-20261201-113428-213581",
+    "lectura_id": "LEC-20261201-122004-321246",
     "equipo_id": "RACK-01",
     "temperatura_c": 27.0,
-    "fecha_hora": "2026-12-01T11:34:28.213-05:00",
+    "fecha_hora": "2026-12-01T12:20:04.321-05:00",
     "alerta": false,
     "incidente_id": null,
     "duplicada": false

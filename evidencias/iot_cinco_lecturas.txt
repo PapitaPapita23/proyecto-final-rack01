@@ -1,6 +1,6 @@
-# python -m iot.simulador
-{"lectura_id": "LEC-20261201-113318-384301", "equipo_id": "RACK-01", "temperatura_c": 26.8, "fecha_hora": "2026-12-01T11:33:18.384-05:00", "alerta": false, "incidente_id": null, "duplicada": false}
-{"lectura_id": "LEC-20261201-113320-122656", "equipo_id": "RACK-01", "temperatura_c": 27.0, "fecha_hora": "2026-12-01T11:33:20.122-05:00", "alerta": false, "incidente_id": null, "duplicada": false}
-{"lectura_id": "LEC-20261201-113321-418296", "equipo_id": "RACK-01", "temperatura_c": 29.5, "fecha_hora": "2026-12-01T11:33:21.418-05:00", "alerta": false, "incidente_id": null, "duplicada": false}
-{"lectura_id": "LEC-20261201-113322-691320", "equipo_id": "RACK-01", "temperatura_c": 30.0, "fecha_hora": "2026-12-01T11:33:22.691-05:00", "alerta": false, "incidente_id": null, "duplicada": false}
-{"lectura_id": "LEC-20261201-113324-309756", "equipo_id": "RACK-01", "temperatura_c": 31.2, "fecha_hora": "2026-12-01T11:33:24.309-05:00", "alerta": true, "incidente_id": "INC-001", "duplicada": false}
+# python -m iot.simulador (servicio en Docker)
+{"lectura_id": "LEC-20261201-121950-144946", "equipo_id": "RACK-01", "temperatura_c": 26.8, "fecha_hora": "2026-12-01T12:19:50.144-05:00", "alerta": false, "incidente_id": null, "duplicada": false}
+{"lectura_id": "LEC-20261201-121951-399399", "equipo_id": "RACK-01", "temperatura_c": 27.0, "fecha_hora": "2026-12-01T12:19:51.399-05:00", "alerta": false, "incidente_id": null, "duplicada": false}
+{"lectura_id": "LEC-20261201-121952-616298", "equipo_id": "RACK-01", "temperatura_c": 29.5, "fecha_hora": "2026-12-01T12:19:52.616-05:00", "alerta": false, "incidente_id": null, "duplicada": false}
+{"lectura_id": "LEC-20261201-121953-831617", "equipo_id": "RACK-01", "temperatura_c": 30.0, "fecha_hora": "2026-12-01T12:19:53.831-05:00", "alerta": false, "incidente_id": null, "duplicada": false}
+{"lectura_id": "LEC-20261201-121955-026156", "equipo_id": "RACK-01", "temperatura_c": 31.2, "fecha_hora": "2026-12-01T12:19:55.026-05:00", "alerta": true, "incidente_id": "INC-001", "duplicada": false}

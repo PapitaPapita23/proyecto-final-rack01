@@ -1,2 +1,2 @@
 ﻿fecha_hora,incidente_id,equipo_id,ubicacion,cola_atencion,estado,motivo
-2026-12-01T11:33:40-05:00,INC-002,RACK-99,,,EXCEPCION,Equipo inexistente en el catálogo: RACK-99
+2026-12-01T12:20:00-05:00,INC-002,RACK-99,,,EXCEPCION,Equipo inexistente en el catálogo: RACK-99
