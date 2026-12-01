@@ -1,0 +1,2 @@
+﻿fecha_hora,incidente_id,equipo_id,ubicacion,cola_atencion,estado,motivo
+2026-12-01T11:33:25-05:00,INC-001,RACK-01,LAB-02,Soporte de infraestructura,OK,

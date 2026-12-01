@@ -1,0 +1,5 @@
+[
+  {"equipo_id": "RACK-01", "ubicacion": "LAB-02", "cola_atencion": "Soporte de infraestructura"},
+  {"equipo_id": "RACK-02", "ubicacion": "LAB-05", "cola_atencion": "Soporte de redes"},
+  {"equipo_id": "RACK-03", "ubicacion": "LAB-07", "cola_atencion": ""}
+]

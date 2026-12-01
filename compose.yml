@@ -1,0 +1,27 @@
+# Los puertos solo se publican en este equipo (127.0.0.1): el prototipo no tiene inicio de sesion.
+services:
+  servicio:
+    build: .
+    image: rack01-servicio:local
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      UMBRAL_TEMPERATURA_C: ${UMBRAL_TEMPERATURA_C:-30}
+      ZONA_HORARIA: ${ZONA_HORARIA:-America/Lima}
+    volumes: ["datos_servicio:/bd"]
+    restart: unless-stopped
+
+  n8n:
+    image: n8nio/n8n:2.49.9
+    ports: ["127.0.0.1:5678:5678"]
+    environment:
+      GENERIC_TIMEZONE: ${ZONA_HORARIA:-America/Lima}
+      TZ: ${ZONA_HORARIA:-America/Lima}
+      WEBHOOK_URL: http://localhost:5678/
+    volumes: ["datos_n8n:/home/node/.n8n"]
+    depends_on:
+      servicio:
+        condition: service_healthy
+
+volumes:
+  datos_servicio:
+  datos_n8n:

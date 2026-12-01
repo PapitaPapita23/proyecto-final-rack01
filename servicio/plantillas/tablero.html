@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Tablero de temperatura</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--tinta:#17252b;--gris:#52646b;--linea:#d5dfe2;--alerta:#b3361e}
+*{box-sizing:border-box}
+body{font:15px/1.5 system-ui,sans-serif;margin:0;background:#f4f7f8;color:var(--tinta)}
+main{max-width:1180px;margin:auto;padding:28px 24px}
+h1{margin:0;font-size:26px}h2{font-size:18px;margin:0 0 12px}
+.sub{color:var(--gris);margin:4px 0 22px}
+.panel{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:18px;margin-bottom:18px;overflow-x:auto}
+.datos{display:flex;gap:40px;flex-wrap:wrap}.datos b{display:block;font-size:30px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{color:var(--gris);font-weight:600}
+.ALERTA{color:var(--alerta);font-weight:700}
+select{font:inherit;padding:5px 8px}.vacio{color:var(--gris)}
+</style></head><body><main>
+<h1>Temperatura del laboratorio TIC</h1>
+<p class="sub">Datos simulados. Se actualiza cada 2 segundos.
+<a href="/catalogo">Catálogo</a> · <a href="/docs">API</a></p>
+<section class="panel datos">
+<div>Última temperatura<b id="temp">–</b></div><div>Estado<b id="estado">–</b></div>
+<div>Umbral<b id="umbral">–</b></div><div>Incidentes<b id="total">–</b></div>
+</section>
+<section class="panel"><h2>Historial de lecturas</h2>
+<p><label>Equipo <select id="filtro"><option value="">Todos</option></select></label></p>
+<table><thead><tr><th>Lectura</th><th>Equipo</th><th>Temperatura</th><th>Fecha y hora</th><th>Estado</th><th>Incidente</th></tr></thead><tbody id="lecturas"></tbody></table></section>
+<section class="panel"><h2>Incidentes y tickets</h2>
+<table><thead><tr><th>Incidente</th><th>Lectura</th><th>Equipo</th><th>Ficha extraída por RPA</th><th>Estado</th><th>Ticket</th></tr></thead><tbody id="incidentes"></tbody></table></section>
+<section class="panel"><h2>Registro de eventos</h2>
+<table><thead><tr><th>Fecha y hora</th><th>Incidente</th><th>Equipo</th><th>Evento</th><th>Detalle</th></tr></thead><tbody id="eventos"></tbody></table></section>
+</main><script>
+const $ = id => document.getElementById(id);
+let zona = 'America/Lima';
+const grados = n => n.toLocaleString('es-PE', {minimumFractionDigits: 1}) + ' °C';
+const hora = t => new Date(t).toLocaleString('es-PE', {timeZone: zona, dateStyle: 'short', timeStyle: 'medium'});
+
+// textContent evita que un dato recibido se interprete como HTML.
+function pintar(id, filas) {
+  const cuerpo = $(id);
+  cuerpo.replaceChildren();
+  if (!filas.length) {
+    const celda = cuerpo.insertRow().insertCell();
+    celda.colSpan = 6; celda.className = 'vacio'; celda.textContent = 'Sin registros';
+  }
+  for (const fila of filas) {
+    const tr = cuerpo.insertRow();
+    for (const valor of fila) {
+      const celda = tr.insertCell();
+      celda.textContent = valor ?? '–';
+      if (valor === 'ALERTA') celda.className = 'ALERTA';
+    }
+  }
+}
+
+async function pedir(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+
+async function actualizar() {
+  try {
+    const [s, todas, inc, ev] = await Promise.all(
+      ['/salud', '/api/lecturas', '/api/incidentes', '/api/eventos'].map(pedir));
+    zona = s.zona_horaria;
+    const filtro = $('filtro');
+    for (const e of [...new Set(todas.map(l => l.equipo_id))].sort())
+      if (![...filtro.options].some(o => o.value === e)) filtro.add(new Option(e, e));
+    const lec = filtro.value
+      ? await pedir('/api/lecturas?equipo_id=' + encodeURIComponent(filtro.value)) : todas;
+    const ultima = lec[0];
+    $('temp').textContent = ultima ? grados(ultima.temperatura_c) : '–';
+    $('estado').textContent = ultima ? (ultima.alerta ? 'ALERTA' : 'Normal') : '–';
+    $('estado').className = ultima?.alerta ? 'ALERTA' : '';
+    $('umbral').textContent = '> ' + grados(s.umbral_c);
+    $('total').textContent = inc.length;
+    pintar('lecturas', lec.map(l => [l.lectura_id, l.equipo_id, grados(l.temperatura_c),
+      hora(l.fecha_hora), l.alerta ? 'ALERTA' : 'Normal', l.incidente_id]));
+    pintar('incidentes', inc.map(i => [i.incidente_id, i.lectura_id, i.equipo_id,
+      i.ficha ? `${i.ficha.ubicacion} / ${i.ficha.cola_atencion}` : null, i.estado, i.ticket?.ticket_id]));
+    pintar('eventos', ev.slice(-30).reverse().map(e =>
+      [hora(e.fecha_hora), e.incidente_id, e.equipo_id, e.tipo, e.detalle]));
+  } catch (e) {
+    $('estado').textContent = 'Sin conexión';
+  }
+}
+$('filtro').onchange = actualizar;
+actualizar();
+setInterval(actualizar, 2000);
+</script></body></html>

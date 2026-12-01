@@ -1,0 +1,28 @@
+[
+  {
+    "incidente_id": "INC-002",
+    "lectura_id": "LEC-20261201-113338-612482",
+    "equipo_id": "RACK-99",
+    "temperatura_c": 31.2,
+    "detectado_en": "2026-12-01T11:33:38.993-05:00",
+    "estado": "EN_REVISION",
+    "ficha": null,
+    "propuesta": null,
+    "ticket": null
+  },
+  {
+    "incidente_id": "INC-001",
+    "lectura_id": "LEC-20261201-113324-309756",
+    "equipo_id": "RACK-01",
+    "temperatura_c": 31.2,
+    "detectado_en": "2026-12-01T11:33:24.565-05:00",
+    "estado": "CON_FICHA",
+    "ficha": {
+      "equipo_id": "RACK-01",
+      "ubicacion": "LAB-02",
+      "cola_atencion": "Soporte de infraestructura"
+    },
+    "propuesta": null,
+    "ticket": null
+  }
+]

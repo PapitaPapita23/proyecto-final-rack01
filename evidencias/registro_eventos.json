@@ -1,0 +1,42 @@
+[
+  {
+    "num": 1,
+    "fecha_hora": "2026-12-01T11:33:24.574-05:00",
+    "incidente_id": "INC-001",
+    "equipo_id": "RACK-01",
+    "tipo": "INCIDENTE_ABIERTO",
+    "detalle": "LEC-20261201-113324-309756: 31.2 °C supera 30.0 °C"
+  },
+  {
+    "num": 2,
+    "fecha_hora": "2026-12-01T11:33:37.978-05:00",
+    "incidente_id": "INC-001",
+    "equipo_id": "RACK-01",
+    "tipo": "FICHA_RPA",
+    "detalle": "LAB-02 / Soporte de infraestructura"
+  },
+  {
+    "num": 3,
+    "fecha_hora": "2026-12-01T11:33:39.026-05:00",
+    "incidente_id": "INC-002",
+    "equipo_id": "RACK-99",
+    "tipo": "INCIDENTE_ABIERTO",
+    "detalle": "LEC-20261201-113338-612482: 31.2 °C supera 30.0 °C"
+  },
+  {
+    "num": 4,
+    "fecha_hora": "2026-12-01T11:33:43.013-05:00",
+    "incidente_id": "INC-002",
+    "equipo_id": "RACK-99",
+    "tipo": "EXCEPCION",
+    "detalle": "[rpa] Equipo inexistente en el catálogo: RACK-99"
+  },
+  {
+    "num": 5,
+    "fecha_hora": "2026-12-01T11:33:47.032-05:00",
+    "incidente_id": null,
+    "equipo_id": "RACK-03",
+    "tipo": "EXCEPCION",
+    "detalle": "[rpa] Ficha incompleta de RACK-03: falta cola_atencion"
+  }
+]

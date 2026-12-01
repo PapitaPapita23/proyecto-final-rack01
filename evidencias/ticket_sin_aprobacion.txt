@@ -1,0 +1,3 @@
+POST /api/incidentes/INC-001/ticket
+HTTP 409
+{"detail":"El estado es CON_FICHA y se esperaba APROBADO"}

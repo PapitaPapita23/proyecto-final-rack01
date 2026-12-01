@@ -1,0 +1,7 @@
+*
+!requirements.txt
+!servicio
+!servicio/**
+!datos
+!datos/catalogo.json
+**/__pycache__

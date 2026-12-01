@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Catálogo de equipos (web de práctica)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:48px auto;padding:0 20px;color:#17252b}
+input,button{font:inherit;padding:9px 12px;border:1px solid #91a3aa;border-radius:6px}
+button{background:#0b5563;color:#fff;border-color:#0b5563;cursor:pointer}
+dl{display:grid;grid-template-columns:170px 1fr;gap:10px;background:#eef5f6;padding:20px;border-radius:8px}
+dt{color:#4a5c63}dd{margin:0;font-weight:600}
+#sin-resultado{background:#fdecea;padding:16px;border-radius:8px}
+</style></head><body>
+<h1>Catálogo de equipos</h1>
+<p>Web de práctica con datos ficticios.</p>
+<form action="/catalogo">
+<label for="equipo">ID del equipo</label><br>
+<input id="equipo" name="equipo" placeholder="RACK-01" required>
+<button id="buscar">Buscar</button>
+</form>
+<!--RESULTADO-->
+</body></html>

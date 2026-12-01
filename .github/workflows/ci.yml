@@ -1,0 +1,60 @@
+name: CI/CD - Monitoreo RACK-01
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    name: 1. Pruebas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -v
+
+  seguridad:
+    name: 2. Control de seguridad
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-dev.txt
+      - name: Analizar el codigo con Bandit
+        run: bandit -r servicio ia rpa iot chatbot kpi scripts --severity-level medium
+      - name: Comprobar que no se subio el archivo .env
+        run: test -z "$(git ls-files .env)"
+
+  iac:
+    name: 3. Validar IaC
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: opentofu/setup-opentofu@v1
+      - working-directory: infra
+        run: |
+          tofu fmt -check
+          tofu init -input=false
+          tofu validate
+          tofu plan -input=false
+      - name: Validar Compose
+        run: docker compose config --quiet
+
+  construir-y-desplegar:
+    name: 4. Construir y simular el despliegue
+    runs-on: ubuntu-latest
+    # Si falla cualquiera de los tres controles, GitHub omite este trabajo.
+    needs: [pruebas, seguridad, iac]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t rack01-servicio:${{ github.sha }} .
+      - run: bash scripts/desplegar_simulado.sh rack01-servicio:${{ github.sha }}

@@ -1,0 +1,3 @@
+{"fecha_hora": "2026-12-01T11:33:25-05:00", "incidente_id": "INC-001", "equipo_id": "RACK-01", "ubicacion": "LAB-02", "cola_atencion": "Soporte de infraestructura", "estado": "OK", "motivo": null}
+{"fecha_hora": "2026-12-01T11:33:40-05:00", "incidente_id": "INC-002", "equipo_id": "RACK-99", "ubicacion": null, "cola_atencion": null, "estado": "EXCEPCION", "motivo": "Equipo inexistente en el catálogo: RACK-99"}
+{"fecha_hora": "2026-12-01T11:33:43-05:00", "incidente_id": null, "equipo_id": "RACK-03", "ubicacion": null, "cola_atencion": null, "estado": "EXCEPCION", "motivo": "Ficha incompleta de RACK-03: falta cola_atencion"}
