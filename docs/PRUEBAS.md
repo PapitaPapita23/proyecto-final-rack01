@@ -11,7 +11,7 @@ Prototipo de monitoreo de temperatura de RACK-01. Resultados del 1 de diciembre 
 | Componentes, sin cambiar incidentes | **10 de 10 comprobaciones correctas** | `evidencias/prueba_componentes.json` |
 | Flujo completo en Google Chrome | **15 de 15 comprobaciones correctas. Decidió un script** | `evidencias/navegador/README.md` |
 | P01, lectura normal | Correcta | `evidencias/p01_lectura_normal.json` |
-| P02, fuera de umbral | **Parcial: llegó a la propuesta. Faltan la decisión de una persona y el ticket** | `evidencias/p02/README.md` |
+| P02, fuera de umbral | **Correcta: una persona aprobó INC-001 en n8n y se creó TCK-002.** Se usó voz sintética | `evidencias/p02/README.md` |
 | P03, excepción | Correcta | `evidencias/rpa/INC-002_RACK-99.json` |
 | Bloqueo del pipeline | Correcto en local y en GitHub | `evidencias/pipeline/` |
 | KPI | **Sin medir: 0 de 3 casos manuales y 0 de 3 automatizados** | `kpi/medir.py` |
@@ -173,7 +173,7 @@ Salvo que se indique otra carpeta, las evidencias están en `evidencias/`.
 | ID | Entrada | Resultado esperado | Resultado obtenido | Estado | Evidencia |
 |---|---|---|---|---|---|
 | P01 | RACK-01, 27,0 °C | Guardar la lectura, sin incidente | Se guardó. Había 2 incidentes antes y después | Correcta | `p01_lectura_normal.json` |
-| P02 | RACK-01, 31,2 °C | INC-001, ficha, JSON, aprobación y ticket | INC-001, ficha y propuesta correctas. Sin decisión ni ticket | **Parcial** | `p02/README.md`, `estado_actual.json` |
+| P02 | RACK-01, 31,2 °C | INC-001, ficha, JSON, aprobación y ticket | INC-001, ficha y JSON correctos. Aprobado en n8n. TCK-002 tiene los mismos ID | Correcta, con voz sintética | `p02/README.md`, `p02/aprobacion_y_ticket.json` |
 | P03 | RACK-99 | Excepción y revisión, sin usar otra ficha | INC-002 quedó EN_REVISION, sin ficha ni ticket | Correcta | `rpa/INC-002_RACK-99.json` |
 | P04 | Ticket de INC-001 sin aprobación | Rechazarlo | Código 409, sin ticket | Correcta | `ticket_sin_aprobacion.txt` |
 | P05 | Regla cambiada a `>=` | Detener el pipeline | Fallaron 2 de 25 pruebas. No se construyó la imagen | Correcta | `pipeline/github_actions.txt` |
@@ -191,9 +191,9 @@ Salvo que se indique otra carpeta, las evidencias están en `evidencias/`.
 
 ## 9. Incidentes registrados
 
-| ID | Origen | Estado a las 17:58 del 1 de diciembre | Ticket |
+| ID | Origen | Estado a las 18:21 del 1 de diciembre | Ticket |
 |---|---|---|---|
-| INC-001 | P02 | `PROPUESTO`: falta la decisión de una persona | No |
+| INC-001 | P02, aprobado a nombre de Sebastian | `TICKET_CREADO` | TCK-002 |
 | INC-002 | P03, con RACK-99 | `EN_REVISION` | No |
 | INC-003 | Ensayo con el error RAG-01 | `EN_REVISION` | No |
 | INC-004 | Ensayo después de la corrección | `PROPUESTO` | No |
@@ -228,7 +228,6 @@ La herramienta de medición está lista y no calcula el KPI si faltan datos. **T
 
 ## 12. Qué falta comprobar
 
-- La decisión de una persona sobre INC-001 y su ticket.
 - El KPI, con tres casos manuales y tres automatizados.
 - El micrófono con una voz real.
 - La demostración completa en 4 minutos.
@@ -248,8 +247,8 @@ La herramienta de medición está lista y no calcula el KPI si faltan datos. **T
 | Registro y tablero de lecturas | `servicio/`, `iot/simulador.py`, `evidencias/iot_cinco_lecturas.txt`, `evidencias/tablero.png` | Hecho |
 | Bot, exportación y excepciones | `rpa/bot.py`, `evidencias/rpa/` | Hecho |
 | Agente, consulta y excepción | `agente/flujo_n8n.json`, `evidencias/n8n/` | Hecho |
-| Aprobación humana y ticket | El flujo funcionó con decisiones de un script (`evidencias/navegador/`) | **Falta una ejecución con la decisión de una persona** |
-| Mismos ID en el flujo | `test_flujo_completo_mantiene_los_ids`, `evidencias/p02/`, `evidencias/prueba_tecnica_aislada/`, `evidencias/navegador/` | Comprobado con pruebas técnicas; falta el ticket de P02 |
+| Aprobación humana y ticket | `evidencias/p02/aprobacion_y_ticket.json`, `evidencias/p02/3_tablero_aprobacion_y_ticket.png` | Hecho con INC-001 y TCK-002. Sin inicio de sesión que compruebe la identidad |
+| Mismos ID en el flujo | `test_flujo_completo_mantiene_los_ids`, `evidencias/p02/`, `evidencias/prueba_tecnica_aislada/`, `evidencias/navegador/` | Hecho: coinciden en INC-001, desde la lectura hasta TCK-002 |
 | KPI | `kpi/medir.py` | **Sin medir** |
 | Video de respaldo | No se entrega | **No incluido** |
 | Aportes de los integrantes | Sección 7.2 del informe | Incluido: un solo integrante |

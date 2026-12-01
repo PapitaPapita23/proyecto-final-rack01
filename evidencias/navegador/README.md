@@ -7,10 +7,10 @@
 ## Aclaraciones
 
 - **Un script controló Chrome y registró las dos decisiones** como «Prueba automatizada (script)». No son aprobaciones humanas.
-- **Esta prueba no es el KPI y no completa P02.** INC-001 sigue esperando la decisión de una persona.
+- **Esta prueba no es el KPI y no completa P02.** Durante esta prueba, INC-001 todavía no tenía una decisión. Una persona lo aprobó después (`../p02/README.md`).
 - El audio es una **voz sintética**. No se probó el micrófono.
 - El script creó INC-006, INC-007 e INC-008. INC-001 a INC-005 no cambiaron.
-- TCK-001 pertenece a INC-006. Si se aprueba INC-001, su ticket tendrá otro número.
+- TCK-001 pertenece a INC-006. El ticket de INC-001 es TCK-002.
 
 ## Resultados
 

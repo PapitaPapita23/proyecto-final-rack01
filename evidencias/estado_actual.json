@@ -1,5 +1,5 @@
 {
-  "fecha_hora": "2026-12-01T17:58:16-05:00",
+  "fecha_hora": "2026-12-01T18:21:11-05:00",
   "lecturas": [
     {
       "lectura_id": "LEC-20261201-175652-003605",
@@ -276,7 +276,7 @@
       "equipo_id": "RACK-01",
       "temperatura_c": 31.2,
       "detectado_en": "2026-12-01T12:19:55.235-05:00",
-      "estado": "PROPUESTO",
+      "estado": "TICKET_CREADO",
       "ficha": {
         "equipo_id": "RACK-01",
         "ubicacion": "LAB-02",
@@ -288,7 +288,17 @@
         "resumen": "El equipo RACK-01 alcanzó 31,2 grados.",
         "cola_atención": "Soporte de infraestructura"
       },
-      "ticket": null
+      "ticket": {
+        "ticket_id": "TCK-002",
+        "creado_en": "2026-12-01T18:19:58.003-05:00",
+        "incidente_id": "INC-001",
+        "lectura_id": "LEC-20261201-121955-026156",
+        "equipo_id": "RACK-01",
+        "temperatura_c": 31.2,
+        "resumen": "El equipo RACK-01 alcanzó 31,2 grados.",
+        "cola_atención": "Soporte de infraestructura",
+        "ubicacion": "LAB-02"
+      }
     }
   ],
   "eventos": [
@@ -547,6 +557,22 @@
       "equipo_id": "RACK-99",
       "tipo": "EXCEPCION",
       "detalle": "[agente] No está listo para aprobar: EN_REVISION"
+    },
+    {
+      "num": 33,
+      "fecha_hora": "2026-12-01T18:19:57.989-05:00",
+      "incidente_id": "INC-001",
+      "equipo_id": "RACK-01",
+      "tipo": "APROBADO",
+      "detalle": "Decisión de Sebastian"
+    },
+    {
+      "num": 34,
+      "fecha_hora": "2026-12-01T18:19:58.003-05:00",
+      "incidente_id": "INC-001",
+      "equipo_id": "RACK-01",
+      "tipo": "TICKET_CREADO",
+      "detalle": "TCK-002"
     }
   ]
 }

@@ -1,0 +1,102 @@
+{
+  "registrado_en": "2026-12-01T18:21:11-05:00",
+  "aclaracion": "Una persona decidió en el formulario de n8n. El servicio no tiene inicio de sesión, por lo que el nombre registrado no demuestra su identidad. El audio es una voz sintética. No es el KPI.",
+  "incidente": {
+    "incidente_id": "INC-001",
+    "lectura_id": "LEC-20261201-121955-026156",
+    "equipo_id": "RACK-01",
+    "temperatura_c": 31.2,
+    "detectado_en": "2026-12-01T12:19:55.235-05:00",
+    "estado": "TICKET_CREADO",
+    "ficha": {
+      "equipo_id": "RACK-01",
+      "ubicacion": "LAB-02",
+      "cola_atencion": "Soporte de infraestructura"
+    },
+    "propuesta": {
+      "equipo_id": "RACK-01",
+      "temperatura_c": 31.2,
+      "resumen": "El equipo RACK-01 alcanzó 31,2 grados.",
+      "cola_atención": "Soporte de infraestructura"
+    },
+    "ticket": {
+      "ticket_id": "TCK-002",
+      "creado_en": "2026-12-01T18:19:58.003-05:00",
+      "incidente_id": "INC-001",
+      "lectura_id": "LEC-20261201-121955-026156",
+      "equipo_id": "RACK-01",
+      "temperatura_c": 31.2,
+      "resumen": "El equipo RACK-01 alcanzó 31,2 grados.",
+      "cola_atención": "Soporte de infraestructura",
+      "ubicacion": "LAB-02"
+    }
+  },
+  "eventos": [
+    {
+      "num": 1,
+      "fecha_hora": "2026-12-01T12:19:55.235-05:00",
+      "incidente_id": "INC-001",
+      "equipo_id": "RACK-01",
+      "tipo": "INCIDENTE_ABIERTO",
+      "detalle": "LEC-20261201-121955-026156: 31.2 °C supera 30.0 °C"
+    },
+    {
+      "num": 2,
+      "fecha_hora": "2026-12-01T12:19:58.495-05:00",
+      "incidente_id": "INC-001",
+      "equipo_id": "RACK-01",
+      "tipo": "FICHA_RPA",
+      "detalle": "LAB-02 / Soporte de infraestructura"
+    },
+    {
+      "num": 17,
+      "fecha_hora": "2026-12-01T13:38:30.753-05:00",
+      "incidente_id": "INC-001",
+      "equipo_id": "RACK-01",
+      "tipo": "PROPUESTA_IA",
+      "detalle": "El equipo RACK-01 alcanzó 31,2 grados."
+    },
+    {
+      "num": 33,
+      "fecha_hora": "2026-12-01T18:19:57.989-05:00",
+      "incidente_id": "INC-001",
+      "equipo_id": "RACK-01",
+      "tipo": "APROBADO",
+      "detalle": "Decisión de Sebastian"
+    },
+    {
+      "num": 34,
+      "fecha_hora": "2026-12-01T18:19:58.003-05:00",
+      "incidente_id": "INC-001",
+      "equipo_id": "RACK-01",
+      "tipo": "TICKET_CREADO",
+      "detalle": "TCK-002"
+    }
+  ],
+  "ids_coinciden": {
+    "equipo_id": true,
+    "lectura_id": true,
+    "incidente_id": true
+  },
+  "ejecucion_n8n": {
+    "id": 11,
+    "estado": "success",
+    "inicio": "2026-12-01T18:19:41-05:00",
+    "fin": "2026-12-01T18:19:59-05:00",
+    "nodos_ejecutados": {
+      "Formulario de inicio": 1,
+      "Configuración": 1,
+      "Modelo de chat": 2,
+      "consultar_incidente": 1,
+      "Agente con IA": 1,
+      "¿Consultó el incidente?": 1,
+      "Comprobar estado": 1,
+      "¿Está listo para aprobar?": 1,
+      "Aprobación del encargado": 1,
+      "Registrar decisión": 1,
+      "¿Fue aprobado?": 1,
+      "Crear ticket": 1,
+      "Fin: ticket creado": 1
+    }
+  }
+}

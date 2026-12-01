@@ -1,4 +1,4 @@
-# P02: INC-001, desde la lectura hasta la propuesta
+# P02: INC-001, desde la lectura hasta el ticket
 
 1 de diciembre de 2026. Servicio en Docker e IA local real: Qwen2.5 1.5B para el chat y Whisper small para el audio.
 
@@ -10,12 +10,18 @@
 | Transcripción | «El rack 01 llegó a 31,2 grados.» | `1_chatbot_transcripcion_y_json.png`, `../chatbot_interacciones.jsonl` |
 | JSON validado | El equipo, la temperatura y la cola coinciden con la lectura y la ficha | `1_chatbot_transcripcion_y_json.png` |
 | Propuesta enviada | Estado PROPUESTO | `2_chatbot_propuesta_enviada.png` |
-| **Aprobación y ticket** | **Pendiente: debe decidir una persona del equipo** | |
+| Consulta del agente | Usó `consultar_incidente` una vez. Después, el flujo comprobó el estado | `aprobacion_y_ticket.json` (ejecución 11 de n8n) |
+| **Aprobación** | **18:19:57: «APROBADO. Decisión de Sebastian»** | `aprobacion_y_ticket.json`, `3_tablero_aprobacion_y_ticket.png` |
+| **Ticket** | **18:19:58: TCK-002. El equipo, la lectura y el incidente coinciden** | `aprobacion_y_ticket.json`, `3_tablero_aprobacion_y_ticket.png` |
 
 ## Aclaraciones
 
 - **El audio es una voz sintética de Windows** (`../audio/nota_voz_sintetica.wav`). No es la voz de ningún integrante. La transcripción sí la hizo Whisper.
 - Un navegador automatizado usó el chatbot: subió el audio y envió la propuesta. **No registró ninguna decisión.**
+- **La decisión la tomó después una persona en el formulario de n8n.** El servicio no tiene inicio de sesión, así que el nombre registrado no demuestra su identidad.
+- La captura `3_tablero_aprobacion_y_ticket.png` se tomó de forma automática **después** de la aprobación. No hay una captura del formulario de INC-001 en el momento de la decisión.
+- **Este caso no sirve para el KPI:** pasaron unas 6 horas entre la lectura y la decisión.
+- TCK-001 es de INC-006, aprobado por un script en otra prueba (`../navegador/README.md`).
 
 ## Ensayos anteriores
 
