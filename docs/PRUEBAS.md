@@ -9,6 +9,7 @@ Prototipo de monitoreo de temperatura de RACK-01. Resultados del 1 de diciembre 
 | Pruebas automáticas | **37 de 37 correctas** | `evidencias/pipeline/local_version_final.txt` |
 | Pipeline local | **10 de 10 etapas correctas** | `evidencias/pipeline/local_version_final.txt` |
 | Componentes, sin cambiar incidentes | **10 de 10 comprobaciones correctas** | `evidencias/prueba_componentes.json` |
+| Flujo completo en Google Chrome | **15 de 15 comprobaciones correctas. Decidió un script** | `evidencias/navegador/README.md` |
 | P01, lectura normal | Correcta | `evidencias/p01_lectura_normal.json` |
 | P02, fuera de umbral | **Parcial: llegó a la propuesta. Faltan la decisión de una persona y el ticket** | `evidencias/p02/README.md` |
 | P03, excepción | Correcta | `evidencias/rpa/INC-002_RACK-99.json` |
@@ -39,6 +40,14 @@ Pipeline completo. Docker debe estar encendido:
 ```powershell
 .\.venv\Scripts\python scripts/pipeline_local.py
 ```
+
+Prueba completa en Chrome. Antes, lea las condiciones de `evidencias/navegador/README.md`:
+
+```powershell
+.\.venv\Scripts\python scripts/prueba_navegador.py
+```
+
+Esa prueba crea tres incidentes nuevos, y **un script toma las decisiones**.
 
 Los comandos de P01, P02 y P03 están en `README.md`. **Crean lecturas o incidentes reales en el prototipo.**
 
@@ -136,6 +145,27 @@ Se probaron el servicio, n8n, la IA y el bot que se usarán en la exposición. *
 | Ticket de INC-004 sin aprobación | Rechazado con el código 409 |
 | Registros antes y después | Sin cambios: 10 lecturas, 5 incidentes y 20 eventos |
 
+### Flujo completo en Google Chrome
+
+Un script controló Chrome y guardó 21 capturas. Usó IA local real y voz sintética. **Las decisiones se registraron como «Prueba automatizada (script)»: no son aprobaciones humanas. La prueba no es el KPI y no completa P02.**
+
+| Prueba | Resultado |
+|---|---|
+| N01 y N02: 27,0 y 30,0 °C | Lecturas guardadas, sin incidentes |
+| N03: 31,2 °C | Se abrió INC-006 |
+| N04 y N05: catálogo | Se mostró la ficha de RACK-01. RACK-99 no tiene ficha |
+| N06: bot | Ficha correcta en INC-006 |
+| N07: nota sobre RACK-02 | Rechazada, sin cambiar el incidente |
+| N08: audio | Transcripción, JSON y propuesta correctos |
+| N09: ticket sin aprobación | Rechazado con el código 409 |
+| N10: aprobación en n8n | TCK-001 con los mismos ID |
+| N11: rechazo en n8n | INC-007 quedó RECHAZADO, sin ticket |
+| N12 y N13: RACK-99 | INC-008 quedó EN_REVISION. El bot y el agente registraron excepciones |
+| N14: filtro del tablero | Solo lecturas de RACK-99 |
+| N15: INC-001 a INC-005 | Sin cambios |
+
+Las capturas y los detalles están en `evidencias/navegador/`.
+
 ## 8. Matriz de pruebas funcionales
 
 Salvo que se indique otra carpeta, las evidencias están en `evidencias/`.
@@ -155,20 +185,24 @@ Salvo que se indique otra carpeta, las evidencias están en `evidencias/`.
 | P11 | Nota o resumen con RAG-01 | Rechazarlo | Falló en INC-003. Las pruebas pasan con el nuevo control | Corregida | `p02/README.md` |
 | P12 | 3 casos en una copia aislada, con decisión de un script | Ticket con los mismos ID | 3 de 3 tickets con los ID correctos | Correcta solo como prueba técnica | `prueba_tecnica_aislada/README.md` |
 | P13 | Servicio, n8n, bot, audio, IA y controles | Todo responde y no cambian los registros | 10 de 10 comprobaciones correctas | Correcta, con voz sintética | `prueba_componentes.json` |
+| P14 | Flujo completo en Chrome, con decisiones de un script | Ticket, rechazo y excepción, con los ID correctos | 15 de 15 comprobaciones correctas. INC-001 a INC-005 no cambiaron | Correcta solo como prueba técnica | `navegador/README.md` |
 
-**P12 no es una aprobación humana ni reemplaza P02.** El tiempo técnico promedio fue de 19,7 s (20,5; 18,3 y 20,2 s). No incluye el tiempo que tarda una persona en revisar y decidir, así que **no es el KPI**.
+**P12 y P14 no son aprobaciones humanas ni reemplazan P02.** En P12, el tiempo técnico promedio fue de 19,7 s (20,5; 18,3 y 20,2 s). No incluye el tiempo que tarda una persona en revisar y decidir, así que **no es el KPI**.
 
 ## 9. Incidentes registrados
 
-| ID | Origen | Estado a las 17:17 del 1 de diciembre | Ticket |
+| ID | Origen | Estado a las 17:58 del 1 de diciembre | Ticket |
 |---|---|---|---|
 | INC-001 | P02 | `PROPUESTO`: falta la decisión de una persona | No |
 | INC-002 | P03, con RACK-99 | `EN_REVISION` | No |
 | INC-003 | Ensayo con el error RAG-01 | `EN_REVISION` | No |
 | INC-004 | Ensayo después de la corrección | `PROPUESTO` | No |
 | INC-005 | Prueba del asistente, sin abrir n8n | `PROPUESTO` | No |
+| INC-006 | Prueba en Chrome, aprobado por un script | `TICKET_CREADO` | TCK-001 |
+| INC-007 | Prueba en Chrome, rechazado por un script | `RECHAZADO` | No |
+| INC-008 | Prueba en Chrome, con RACK-99 | `EN_REVISION` | No |
 
-Los datos completos están en `evidencias/estado_actual.json`. También hay 4 excepciones de INC-999, un ID que no existe y se usó para probar el agente. Dos son de intentos no válidos. Se conservaron y se explican en `evidencias/n8n/prueba_modelo_local.md`.
+**Ninguno de estos incidentes sirve para el KPI.** Los datos completos están en `evidencias/estado_actual.json`. También hay 4 excepciones de INC-999, un ID que no existe y se usó para probar el agente. Dos son de intentos no válidos. Se conservaron y se explican en `evidencias/n8n/prueba_modelo_local.md`.
 
 ## 10. Errores encontrados
 
@@ -214,8 +248,8 @@ La herramienta de medición está lista y no calcula el KPI si faltan datos. **T
 | Registro y tablero de lecturas | `servicio/`, `iot/simulador.py`, `evidencias/iot_cinco_lecturas.txt`, `evidencias/tablero.png` | Hecho |
 | Bot, exportación y excepciones | `rpa/bot.py`, `evidencias/rpa/` | Hecho |
 | Agente, consulta y excepción | `agente/flujo_n8n.json`, `evidencias/n8n/` | Hecho |
-| Aprobación humana y ticket | Código y formulario listos | **Falta una ejecución con la decisión de una persona** |
-| Mismos ID en el flujo | `test_flujo_completo_mantiene_los_ids`, `evidencias/p02/`, `evidencias/prueba_tecnica_aislada/` | Comprobado con pruebas técnicas; falta el ticket de P02 |
+| Aprobación humana y ticket | El flujo funcionó con decisiones de un script (`evidencias/navegador/`) | **Falta una ejecución con la decisión de una persona** |
+| Mismos ID en el flujo | `test_flujo_completo_mantiene_los_ids`, `evidencias/p02/`, `evidencias/prueba_tecnica_aislada/`, `evidencias/navegador/` | Comprobado con pruebas técnicas; falta el ticket de P02 |
 | KPI | `kpi/medir.py` | **Sin medir** |
 | Video de respaldo | No se entrega | **No incluido** |
 | Aportes de los integrantes | Sección 7.2 del informe | Incluido: un solo integrante |

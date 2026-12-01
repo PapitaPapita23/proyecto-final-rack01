@@ -170,6 +170,7 @@ Una persona también puede decidir desde el chatbot. Las dos opciones usan la mi
 - **Control de seguridad:** Bandit detiene el pipeline si encuentra problemas de gravedad media o alta. Otro paso, solo en GitHub, comprueba que no se haya subido `.env`.
 - **Pipeline local:** `scripts/pipeline_local.py` ejecuta 10 etapas, una tras otra, y se detiene en la primera falla. También revisa el formato del archivo de GitHub Actions.
 - **IaC:** `infra/main.tf` usa OpenTofu para definir el archivo con el umbral y la zona horaria. Solo acepta umbrales mayores que 0 y menores que 60 °C.
+- **Prueba en Chrome:** `scripts/prueba_navegador.py` recorre el flujo y guarda capturas. Toma las decisiones como «Prueba automatizada (script)»; no son aprobaciones humanas. No forma parte del pipeline.
 - **Tarea repetible:** `scripts/desplegar_simulado.py` inicia un contenedor temporal, prueba 30,0 y 31,2 °C, y lo borra al terminar.
 
 ## 11. Configuración y dependencias
@@ -240,7 +241,7 @@ docker compose -f compose.yml -f compose.ia.yml stop
 
 ## 14. Seguridad y límites
 
-- **No hay inicio de sesión en el servicio.** El nombre del aprobador no demuestra su identidad ni que sea una persona. En la prueba aislada, un script pudo aprobar. La mejora prioritaria es agregar inicio de sesión y permisos.
+- **No hay inicio de sesión en el servicio.** El nombre del aprobador no demuestra su identidad ni que sea una persona. En la prueba aislada y en la prueba en Chrome, un script pudo aprobar. La mejora prioritaria es agregar inicio de sesión y permisos.
 - Los puertos de los contenedores solo se abren en la misma computadora. Esto reduce el riesgo, pero no reemplaza el inicio de sesión.
 - **El chatbot también permite aprobar.** Streamlit puede aceptar conexiones de la red local si el firewall lo permite. Para limitarlo a la misma computadora, agregue `--server.address 127.0.0.1` al comando que lo inicia.
 - El repositorio no incluye `.env` ni las credenciales de n8n.

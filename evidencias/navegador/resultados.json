@@ -1,0 +1,243 @@
+{
+  "inicio": "2026-12-01T17:55:12-05:00",
+  "fin": "2026-12-01T17:57:10-05:00",
+  "navegador": "Google Chrome 158.0.8127.37",
+  "detenida": null,
+  "aclaracion": "Un script hizo toda la prueba con IA local real y voz sintética. Las decisiones se registraron como «Prueba automatizada (script)»: no son aprobaciones humanas. No es el KPI ni P02.",
+  "resumen": "15 de 15 correctas",
+  "resultados": [
+    {
+      "id": "N01",
+      "prueba": "Lectura de 27,0 °C en el tablero",
+      "esperado": "Guardar la lectura, sin incidente",
+      "obtenido": "Normal. Había 5 incidentes y hay 5",
+      "estado": "Correcta",
+      "segundos": 2.5,
+      "capturas": [
+        "01_lectura_normal.png"
+      ]
+    },
+    {
+      "id": "N02",
+      "prueba": "Lectura de 30,0 °C en el tablero",
+      "esperado": "Guardar la lectura, sin incidente",
+      "obtenido": "Normal, sin incidente",
+      "estado": "Correcta",
+      "segundos": 2.2,
+      "capturas": [
+        "02_limite_30.png"
+      ]
+    },
+    {
+      "id": "N03",
+      "prueba": "Lectura de 31,2 °C en el tablero",
+      "esperado": "Alerta e incidente nuevo",
+      "obtenido": "INC-006 en ABIERTO",
+      "estado": "Correcta",
+      "segundos": 1.9,
+      "capturas": [
+        "03_alerta.png"
+      ]
+    },
+    {
+      "id": "N04",
+      "prueba": "Buscar RACK-01 en el catálogo",
+      "esperado": "Mostrar su ficha",
+      "obtenido": "LAB-02",
+      "estado": "Correcta",
+      "segundos": 1.8,
+      "capturas": [
+        "04_catalogo_rack01.png"
+      ]
+    },
+    {
+      "id": "N05",
+      "prueba": "Buscar RACK-99 en el catálogo",
+      "esperado": "Avisar que no hay ficha",
+      "obtenido": "No hay ficha para RACK-99",
+      "estado": "Correcta",
+      "segundos": 1.8,
+      "capturas": [
+        "05_catalogo_rack99.png"
+      ]
+    },
+    {
+      "id": "N06",
+      "prueba": "El bot busca la ficha en Chrome",
+      "esperado": "Ficha de RACK-01 asociada",
+      "obtenido": "LAB-02 / Soporte de infraestructura",
+      "estado": "Correcta",
+      "segundos": 5.8,
+      "capturas": [
+        "06_ficha_del_bot.png"
+      ]
+    },
+    {
+      "id": "N07",
+      "prueba": "Nota sobre RACK-02 en el chatbot",
+      "esperado": "Rechazarla sin cambiar el caso",
+      "obtenido": "Nota rechazada. El incidente no cambió",
+      "estado": "Correcta",
+      "segundos": 7.8,
+      "capturas": [
+        "07_nota_rechazada.png"
+      ]
+    },
+    {
+      "id": "N08",
+      "prueba": "Audio y JSON en el chatbot (voz sintética)",
+      "esperado": "JSON válido y propuesta",
+      "obtenido": "Nota: face  El rack 01 llegó a 31,2 grados. Estado: PROPUESTO",
+      "estado": "Correcta",
+      "segundos": 18.6,
+      "capturas": [
+        "08_audio_y_json.png",
+        "09_propuesta_enviada.png"
+      ]
+    },
+    {
+      "id": "N09",
+      "prueba": "Pedir el ticket sin aprobación",
+      "esperado": "Rechazarlo con el código 409",
+      "obtenido": "HTTP 409: El estado es PROPUESTO y se esperaba APROBADO",
+      "estado": "Correcta",
+      "segundos": 2.1,
+      "capturas": [
+        "10_sin_aprobacion_sin_ticket.png"
+      ]
+    },
+    {
+      "id": "N10",
+      "prueba": "Aprobación en n8n (decide el script)",
+      "esperado": "Ticket con los mismos ID",
+      "obtenido": "TCK-001 creado en el intento 1. Los ID coinciden. Decisión: Prueba automatizada (script)",
+      "estado": "Correcta",
+      "segundos": 20.0,
+      "capturas": [
+        "11_n8n_formulario.png",
+        "decision_aprobar.png",
+        "12_n8n_ticket_decision_de_script.png",
+        "13_tablero_ticket.png"
+      ]
+    },
+    {
+      "id": "N11",
+      "prueba": "Nota escrita y rechazo en n8n (decide el script)",
+      "esperado": "Rechazo registrado, sin ticket",
+      "obtenido": "INC-007 en RECHAZADO, sin ticket (intento 1; pedido posterior: HTTP 409)",
+      "estado": "Correcta",
+      "segundos": 33.8,
+      "capturas": [
+        "14_nota_escrita_y_json.png",
+        "decision_rechazar.png",
+        "15_n8n_rechazo_decision_de_script.png",
+        "16_tablero_rechazo.png"
+      ]
+    },
+    {
+      "id": "N12",
+      "prueba": "El bot busca RACK-99",
+      "esperado": "Excepción y revisión, sin otra ficha",
+      "obtenido": "INC-008 en EN_REVISION, sin ficha. Código del bot: 2",
+      "estado": "Correcta",
+      "segundos": 5.9,
+      "capturas": [
+        "17_excepcion_rack99.png"
+      ]
+    },
+    {
+      "id": "N13",
+      "prueba": "Caso de RACK-99 en n8n",
+      "esperado": "Excepción del agente, sin ticket",
+      "obtenido": "Excepción del agente registrada en el intento 1, sin ticket",
+      "estado": "Correcta",
+      "segundos": 9.1,
+      "capturas": [
+        "18_n8n_excepcion.png"
+      ]
+    },
+    {
+      "id": "N14",
+      "prueba": "Filtrar el historial del tablero",
+      "esperado": "Mostrar solo RACK-99",
+      "obtenido": "2 lecturas, todas de RACK-99",
+      "estado": "Correcta",
+      "segundos": 1.7,
+      "capturas": [
+        "19_filtro_rack99.png"
+      ]
+    },
+    {
+      "id": "N15",
+      "prueba": "INC-001 a INC-005 antes y después",
+      "esperado": "Sin cambios",
+      "obtenido": "Sin cambios",
+      "estado": "Correcta",
+      "segundos": 0,
+      "capturas": []
+    }
+  ],
+  "incidentes_creados": [
+    {
+      "incidente_id": "INC-008",
+      "lectura_id": "LEC-20261201-175652-003605",
+      "equipo_id": "RACK-99",
+      "temperatura_c": 31.2,
+      "detectado_en": "2026-12-01T17:56:52.189-05:00",
+      "estado": "EN_REVISION",
+      "ficha": null,
+      "propuesta": null,
+      "ticket": null
+    },
+    {
+      "incidente_id": "INC-007",
+      "lectura_id": "LEC-20261201-175618-215768",
+      "equipo_id": "RACK-01",
+      "temperatura_c": 31.2,
+      "detectado_en": "2026-12-01T17:56:18.475-05:00",
+      "estado": "RECHAZADO",
+      "ficha": {
+        "equipo_id": "RACK-01",
+        "ubicacion": "LAB-02",
+        "cola_atencion": "Soporte de infraestructura"
+      },
+      "propuesta": {
+        "equipo_id": "RACK-01",
+        "temperatura_c": 31.2,
+        "resumen": "El equipo RACK-01 alcanzó 31,2 grados.",
+        "cola_atención": "Soporte de infraestructura"
+      },
+      "ticket": null
+    },
+    {
+      "incidente_id": "INC-006",
+      "lectura_id": "LEC-20261201-175518-425043",
+      "equipo_id": "RACK-01",
+      "temperatura_c": 31.2,
+      "detectado_en": "2026-12-01T17:55:18.617-05:00",
+      "estado": "TICKET_CREADO",
+      "ficha": {
+        "equipo_id": "RACK-01",
+        "ubicacion": "LAB-02",
+        "cola_atencion": "Soporte de infraestructura"
+      },
+      "propuesta": {
+        "equipo_id": "RACK-01",
+        "temperatura_c": 31.2,
+        "resumen": "El equipo RACK-01 alcanzó 31,2 grados.",
+        "cola_atención": "Soporte de infraestructura"
+      },
+      "ticket": {
+        "ticket_id": "TCK-001",
+        "creado_en": "2026-12-01T17:56:13.456-05:00",
+        "incidente_id": "INC-006",
+        "lectura_id": "LEC-20261201-175518-425043",
+        "equipo_id": "RACK-01",
+        "temperatura_c": 31.2,
+        "resumen": "El equipo RACK-01 alcanzó 31,2 grados.",
+        "cola_atención": "Soporte de infraestructura",
+        "ubicacion": "LAB-02"
+      }
+    }
+  ]
+}

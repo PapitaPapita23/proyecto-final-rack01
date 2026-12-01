@@ -169,6 +169,12 @@ No editen los tiempos a mano: `kpi/mediciones.csv` es la evidencia.
 .\.venv\Scripts\python scripts/pipeline_local.py
 ```
 
+Prueba completa en Chrome, con capturas. **Crea tres incidentes nuevos, y un script toma las decisiones, así que no son aprobaciones humanas.** Antes, lean [sus condiciones](evidencias/navegador/README.md):
+
+```powershell
+.\.venv\Scripts\python scripts/prueba_navegador.py
+```
+
 En GitHub, `.github/workflows/ci.yml` ejecuta las pruebas, Bandit y la validación de OpenTofu. **Solo si todo pasa**, construye la imagen y simula el despliegue. La rama `demo/fallo-umbral` cambia `>` por `>=`: la prueba de 30 °C falla y el despliegue se omite.
 
 El pipeline local ejecuta esas mismas etapas con Docker, también la imagen, OpenTofu y el despliegue simulado. Se detiene en la primera falla.

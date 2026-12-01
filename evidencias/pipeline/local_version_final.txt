@@ -1,4 +1,4 @@
-Pipeline local - 2026-12-01T17:15:17-05:00
+Pipeline local - 2026-12-01T17:57:49-05:00
 
 === 1. Pruebas ===
 ============================= test session starts =============================
@@ -47,7 +47,7 @@ tests/test_servicio.py::test_json_de_ia_incorrecto_se_rechaza[cambio4] PASSED [ 
 tests/test_servicio.py::test_excepcion_de_incidente_desconocido_queda_registrada PASSED [ 97%]
 tests/test_servicio.py::test_catalogo_solo_acepta_id_exacto_y_escapa_html PASSED [100%]
 
-============================= 37 passed in 4.58s ==============================
+============================= 37 passed in 1.27s ==============================
 [OK] 1. Pruebas
 
 === 2. Seguridad (Bandit) ===
@@ -126,7 +126,7 @@ ok -- validation done
 [OK] 3. Esquema del workflow
 
 === 4. Construir la imagen ===
-sha256:eae1552dff91ab9c8c7883af949327be3a385009c460edf65422fb600beaea75
+sha256:8644874554e948f1cbe29808f1e5f31655e6acc6028ec4726ba7d1b993614678
 [OK] 4. Construir la imagen
 
 === 4. Despliegue simulado ===
