@@ -11,7 +11,7 @@ services:
     restart: unless-stopped
 
   n8n:
-    image: n8nio/n8n:2.49.9
+    image: n8nio/n8n:2.50.5
     ports: ["127.0.0.1:5678:5678"]
     environment:
       GENERIC_TIMEZONE: ${ZONA_HORARIA:-America/Lima}

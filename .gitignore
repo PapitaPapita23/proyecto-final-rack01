@@ -8,3 +8,4 @@ rpa/salidas/
 .terraform/
 *.tfstate*
 infra/generado/
+entrega/
