@@ -1,0 +1,48 @@
+Pipeline local - 2026-12-01T11:34:38-05:00
+
+=== Pruebas ===
+============================= test session starts =============================
+platform win32 -- Python 3.13.2, pytest-9.2.0, pluggy-1.7.0 -- <entorno>\Scripts\python.exe
+rootdir: <proyecto>
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collecting ... collected 25 items
+
+tests/test_ia.py::test_cadena_usa_la_salida_de_cada_paso PASSED          [  4%]
+tests/test_ia.py::test_respuesta_incorrecta_detiene_la_cadena[mala0] PASSED [  8%]
+tests/test_ia.py::test_respuesta_incorrecta_detiene_la_cadena[mala1] PASSED [ 12%]
+tests/test_ia.py::test_respuesta_incorrecta_detiene_la_cadena[mala2] PASSED [ 16%]
+tests/test_ia.py::test_respuesta_incorrecta_detiene_la_cadena[mala3] PASSED [ 20%]
+tests/test_ia.py::test_sin_ficha_no_se_llama_a_la_ia PASSED              [ 24%]
+tests/test_ia.py::test_la_nota_no_puede_cerrar_su_etiqueta PASSED        [ 28%]
+tests/test_ia.py::test_las_variantes_comparten_reglas_y_no_incluyen_la_respuesta PASSED [ 32%]
+tests/test_servicio.py::test_30_grados_no_dispara_alerta PASSED          [ 36%]
+tests/test_servicio.py::test_31_2_grados_si_dispara_alerta PASSED        [ 40%]
+tests/test_servicio.py::test_p01_27_grados_solo_queda_en_historial PASSED [ 44%]
+tests/test_servicio.py::test_cinco_lecturas_generan_un_solo_incidente PASSED [ 48%]
+tests/test_servicio.py::test_reintento_no_duplica_y_cambio_de_datos_se_rechaza PASSED [ 52%]
+tests/test_servicio.py::test_dos_alertas_conservan_su_propia_lectura PASSED [ 56%]
+tests/test_servicio.py::test_flujo_completo_mantiene_los_ids PASSED      [ 60%]
+tests/test_servicio.py::test_rechazo_impide_el_ticket PASSED             [ 64%]
+tests/test_servicio.py::test_nunca_se_usa_la_ficha_de_otro_equipo PASSED [ 68%]
+tests/test_servicio.py::test_p03_excepcion_deriva_a_revision PASSED      [ 72%]
+tests/test_servicio.py::test_json_de_ia_incorrecto_se_rechaza[cambio0] PASSED [ 76%]
+tests/test_servicio.py::test_json_de_ia_incorrecto_se_rechaza[cambio1] PASSED [ 80%]
+tests/test_servicio.py::test_json_de_ia_incorrecto_se_rechaza[cambio2] PASSED [ 84%]
+tests/test_servicio.py::test_json_de_ia_incorrecto_se_rechaza[cambio3] PASSED [ 88%]
+tests/test_servicio.py::test_json_de_ia_incorrecto_se_rechaza[cambio4] PASSED [ 92%]
+tests/test_servicio.py::test_excepcion_de_incidente_desconocido_queda_registrada PASSED [ 96%]
+tests/test_servicio.py::test_catalogo_solo_acepta_id_exacto_y_escapa_html PASSED [100%]
+
+============================= 25 passed in 8.49s ==============================
+
+=== Seguridad (Bandit) ===
+
+=== Esquema de Compose ===
+ok -- validation done
+
+=== Esquema del workflow ===
+ok -- validation done
+
+Controles locales correctos. La imagen y el despliegue se ejecutan en GitHub Actions.

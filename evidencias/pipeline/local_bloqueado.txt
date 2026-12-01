@@ -1,0 +1,74 @@
+Pipeline local - 2026-12-01T11:35:32-05:00
+
+=== Pruebas ===
+============================= test session starts =============================
+platform win32 -- Python 3.13.2, pytest-9.2.0, pluggy-1.7.0 -- <entorno>\Scripts\python.exe
+rootdir: <proyecto>
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collecting ... collected 25 items
+
+tests/test_ia.py::test_cadena_usa_la_salida_de_cada_paso PASSED          [  4%]
+tests/test_ia.py::test_respuesta_incorrecta_detiene_la_cadena[mala0] PASSED [  8%]
+tests/test_ia.py::test_respuesta_incorrecta_detiene_la_cadena[mala1] PASSED [ 12%]
+tests/test_ia.py::test_respuesta_incorrecta_detiene_la_cadena[mala2] PASSED [ 16%]
+tests/test_ia.py::test_respuesta_incorrecta_detiene_la_cadena[mala3] PASSED [ 20%]
+tests/test_ia.py::test_sin_ficha_no_se_llama_a_la_ia PASSED              [ 24%]
+tests/test_ia.py::test_la_nota_no_puede_cerrar_su_etiqueta PASSED        [ 28%]
+tests/test_ia.py::test_las_variantes_comparten_reglas_y_no_incluyen_la_respuesta PASSED [ 32%]
+tests/test_servicio.py::test_30_grados_no_dispara_alerta FAILED          [ 36%]
+tests/test_servicio.py::test_31_2_grados_si_dispara_alerta PASSED        [ 40%]
+tests/test_servicio.py::test_p01_27_grados_solo_queda_en_historial PASSED [ 44%]
+tests/test_servicio.py::test_cinco_lecturas_generan_un_solo_incidente FAILED [ 48%]
+tests/test_servicio.py::test_reintento_no_duplica_y_cambio_de_datos_se_rechaza PASSED [ 52%]
+tests/test_servicio.py::test_dos_alertas_conservan_su_propia_lectura PASSED [ 56%]
+tests/test_servicio.py::test_flujo_completo_mantiene_los_ids PASSED      [ 60%]
+tests/test_servicio.py::test_rechazo_impide_el_ticket PASSED             [ 64%]
+tests/test_servicio.py::test_nunca_se_usa_la_ficha_de_otro_equipo PASSED [ 68%]
+tests/test_servicio.py::test_p03_excepcion_deriva_a_revision PASSED      [ 72%]
+tests/test_servicio.py::test_json_de_ia_incorrecto_se_rechaza[cambio0] PASSED [ 76%]
+tests/test_servicio.py::test_json_de_ia_incorrecto_se_rechaza[cambio1] PASSED [ 80%]
+tests/test_servicio.py::test_json_de_ia_incorrecto_se_rechaza[cambio2] PASSED [ 84%]
+tests/test_servicio.py::test_json_de_ia_incorrecto_se_rechaza[cambio3] PASSED [ 88%]
+tests/test_servicio.py::test_json_de_ia_incorrecto_se_rechaza[cambio4] PASSED [ 92%]
+tests/test_servicio.py::test_excepcion_de_incidente_desconocido_queda_registrada PASSED [ 96%]
+tests/test_servicio.py::test_catalogo_solo_acepta_id_exacto_y_escapa_html PASSED [100%]
+
+================================== FAILURES ===================================
+______________________ test_30_grados_no_dispara_alerta _______________________
+
+api = <starlette.testclient.TestClient object at 0x000001F888BF5010>
+
+    def test_30_grados_no_dispara_alerta(api):
+>       assert es_alerta(30.0, 30) is False
+E       assert True is False
+E        +  where True = es_alerta(30.0, 30)
+
+tests\test_servicio.py:30: AssertionError
+________________ test_cinco_lecturas_generan_un_solo_incidente ________________
+
+api = <starlette.testclient.TestClient object at 0x000001F88979B230>
+
+    def test_cinco_lecturas_generan_un_solo_incidente(api):
+        for n, temperatura in enumerate([26.8, 27.0, 29.5, 30.0, 31.2], 1):
+            enviar(api, temperatura, f"LEC-{n:03d}")
+        assert len(api.get("/api/lecturas").json()) == 5
+>       assert [i["lectura_id"] for i in api.get("/api/incidentes").json()] == ["LEC-005"]
+E       AssertionError: assert ['LEC-005', 'LEC-004'] == ['LEC-005']
+E         
+E         Left contains one more item: 'LEC-004'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E               'LEC-005',
+E         +     'LEC-004',
+E           ]
+
+tests\test_servicio.py:50: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_servicio.py::test_30_grados_no_dispara_alerta - assert True...
+FAILED tests/test_servicio.py::test_cinco_lecturas_generan_un_solo_incidente
+======================== 2 failed, 23 passed in 9.69s =========================
+
+BLOQUEADO en 'Pruebas'. Las etapas siguientes no se ejecutan.
