@@ -1,6 +1,6 @@
-Pipeline local - 2026-12-01T11:35:32-05:00
+Pipeline local - 2026-12-01T12:22:04-05:00
 
-=== Pruebas ===
+=== 1. Pruebas ===
 ============================= test session starts =============================
 platform win32 -- Python 3.13.2, pytest-9.2.0, pluggy-1.7.0 -- <entorno>\Scripts\python.exe
 rootdir: <proyecto>
@@ -38,7 +38,7 @@ tests/test_servicio.py::test_catalogo_solo_acepta_id_exacto_y_escapa_html PASSED
 ================================== FAILURES ===================================
 ______________________ test_30_grados_no_dispara_alerta _______________________
 
-api = <starlette.testclient.TestClient object at 0x000001F888BF5010>
+api = <starlette.testclient.TestClient object at 0x00000253E6EDD010>
 
     def test_30_grados_no_dispara_alerta(api):
 >       assert es_alerta(30.0, 30) is False
@@ -48,7 +48,7 @@ E        +  where True = es_alerta(30.0, 30)
 tests\test_servicio.py:30: AssertionError
 ________________ test_cinco_lecturas_generan_un_solo_incidente ________________
 
-api = <starlette.testclient.TestClient object at 0x000001F88979B230>
+api = <starlette.testclient.TestClient object at 0x00000253E8C5F820>
 
     def test_cinco_lecturas_generan_un_solo_incidente(api):
         for n, temperatura in enumerate([26.8, 27.0, 29.5, 30.0, 31.2], 1):
@@ -69,6 +69,15 @@ tests\test_servicio.py:50: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/test_servicio.py::test_30_grados_no_dispara_alerta - assert True...
 FAILED tests/test_servicio.py::test_cinco_lecturas_generan_un_solo_incidente
-======================== 2 failed, 23 passed in 9.69s =========================
+======================== 2 failed, 23 passed in 1.39s =========================
 
-BLOQUEADO en 'Pruebas'. Las etapas siguientes no se ejecutan.
+BLOQUEADO en '1. Pruebas'. No se ejecutaron:
+  - 2. Seguridad (Bandit)
+  - 3. IaC: formato
+  - 3. IaC: inicio
+  - 3. IaC: validacion
+  - 3. IaC: plan
+  - 3. Compose
+  - 3. Esquema del workflow
+  - 4. Construir la imagen
+  - 4. Despliegue simulado
