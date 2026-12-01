@@ -1,0 +1,350 @@
+{
+  "fecha_hora": "2026-12-01T17:17:35-05:00",
+  "lecturas": [
+    {
+      "lectura_id": "LEC-20261201-133900-357214",
+      "equipo_id": "RACK-01",
+      "temperatura_c": 31.2,
+      "fecha_hora": "2026-12-01T13:39:00.357000-05:00",
+      "recibida_en": "2026-12-01T13:39:00.552-05:00",
+      "alerta": true,
+      "incidente_id": "INC-005"
+    },
+    {
+      "lectura_id": "LEC-20261201-133749-013432",
+      "equipo_id": "RACK-01",
+      "temperatura_c": 31.2,
+      "fecha_hora": "2026-12-01T13:37:49.013000-05:00",
+      "recibida_en": "2026-12-01T13:37:49.254-05:00",
+      "alerta": true,
+      "incidente_id": "INC-004"
+    },
+    {
+      "lectura_id": "LEC-20261201-133608-757061",
+      "equipo_id": "RACK-01",
+      "temperatura_c": 31.2,
+      "fecha_hora": "2026-12-01T13:36:08.757000-05:00",
+      "recibida_en": "2026-12-01T13:36:09.039-05:00",
+      "alerta": true,
+      "incidente_id": "INC-003"
+    },
+    {
+      "lectura_id": "LEC-20261201-122004-321246",
+      "equipo_id": "RACK-01",
+      "temperatura_c": 27.0,
+      "fecha_hora": "2026-12-01T12:20:04.321000-05:00",
+      "recibida_en": "2026-12-01T12:20:04.514-05:00",
+      "alerta": false,
+      "incidente_id": null
+    },
+    {
+      "lectura_id": "LEC-20261201-121958-996117",
+      "equipo_id": "RACK-99",
+      "temperatura_c": 31.2,
+      "fecha_hora": "2026-12-01T12:19:58.996000-05:00",
+      "recibida_en": "2026-12-01T12:19:59.227-05:00",
+      "alerta": true,
+      "incidente_id": "INC-002"
+    },
+    {
+      "lectura_id": "LEC-20261201-121955-026156",
+      "equipo_id": "RACK-01",
+      "temperatura_c": 31.2,
+      "fecha_hora": "2026-12-01T12:19:55.026000-05:00",
+      "recibida_en": "2026-12-01T12:19:55.235-05:00",
+      "alerta": true,
+      "incidente_id": "INC-001"
+    },
+    {
+      "lectura_id": "LEC-20261201-121953-831617",
+      "equipo_id": "RACK-01",
+      "temperatura_c": 30.0,
+      "fecha_hora": "2026-12-01T12:19:53.831000-05:00",
+      "recibida_en": "2026-12-01T12:19:54.019-05:00",
+      "alerta": false,
+      "incidente_id": null
+    },
+    {
+      "lectura_id": "LEC-20261201-121952-616298",
+      "equipo_id": "RACK-01",
+      "temperatura_c": 29.5,
+      "fecha_hora": "2026-12-01T12:19:52.616000-05:00",
+      "recibida_en": "2026-12-01T12:19:52.825-05:00",
+      "alerta": false,
+      "incidente_id": null
+    },
+    {
+      "lectura_id": "LEC-20261201-121951-399399",
+      "equipo_id": "RACK-01",
+      "temperatura_c": 27.0,
+      "fecha_hora": "2026-12-01T12:19:51.399000-05:00",
+      "recibida_en": "2026-12-01T12:19:51.607-05:00",
+      "alerta": false,
+      "incidente_id": null
+    },
+    {
+      "lectura_id": "LEC-20261201-121950-144946",
+      "equipo_id": "RACK-01",
+      "temperatura_c": 26.8,
+      "fecha_hora": "2026-12-01T12:19:50.144000-05:00",
+      "recibida_en": "2026-12-01T12:19:50.385-05:00",
+      "alerta": false,
+      "incidente_id": null
+    }
+  ],
+  "incidentes": [
+    {
+      "incidente_id": "INC-005",
+      "lectura_id": "LEC-20261201-133900-357214",
+      "equipo_id": "RACK-01",
+      "temperatura_c": 31.2,
+      "detectado_en": "2026-12-01T13:39:00.552-05:00",
+      "estado": "PROPUESTO",
+      "ficha": {
+        "equipo_id": "RACK-01",
+        "ubicacion": "LAB-02",
+        "cola_atencion": "Soporte de infraestructura"
+      },
+      "propuesta": {
+        "equipo_id": "RACK-01",
+        "temperatura_c": 31.2,
+        "resumen": "El equipo RACK-01 alcanzó 31,2 grados.",
+        "cola_atención": "Soporte de infraestructura"
+      },
+      "ticket": null
+    },
+    {
+      "incidente_id": "INC-004",
+      "lectura_id": "LEC-20261201-133749-013432",
+      "equipo_id": "RACK-01",
+      "temperatura_c": 31.2,
+      "detectado_en": "2026-12-01T13:37:49.254-05:00",
+      "estado": "PROPUESTO",
+      "ficha": {
+        "equipo_id": "RACK-01",
+        "ubicacion": "LAB-02",
+        "cola_atencion": "Soporte de infraestructura"
+      },
+      "propuesta": {
+        "equipo_id": "RACK-01",
+        "temperatura_c": 31.2,
+        "resumen": "El equipo RACK-01 alcanzó 31,2 grados.",
+        "cola_atención": "Soporte de infraestructura"
+      },
+      "ticket": null
+    },
+    {
+      "incidente_id": "INC-003",
+      "lectura_id": "LEC-20261201-133608-757061",
+      "equipo_id": "RACK-01",
+      "temperatura_c": 31.2,
+      "detectado_en": "2026-12-01T13:36:09.039-05:00",
+      "estado": "EN_REVISION",
+      "ficha": {
+        "equipo_id": "RACK-01",
+        "ubicacion": "LAB-02",
+        "cola_atencion": "Soporte de infraestructura"
+      },
+      "propuesta": {
+        "equipo_id": "RACK-01",
+        "temperatura_c": 31.2,
+        "resumen": "El RAG-01 alcanzó 31,2 grados.",
+        "cola_atención": "Soporte de infraestructura"
+      },
+      "ticket": null
+    },
+    {
+      "incidente_id": "INC-002",
+      "lectura_id": "LEC-20261201-121958-996117",
+      "equipo_id": "RACK-99",
+      "temperatura_c": 31.2,
+      "detectado_en": "2026-12-01T12:19:59.227-05:00",
+      "estado": "EN_REVISION",
+      "ficha": null,
+      "propuesta": null,
+      "ticket": null
+    },
+    {
+      "incidente_id": "INC-001",
+      "lectura_id": "LEC-20261201-121955-026156",
+      "equipo_id": "RACK-01",
+      "temperatura_c": 31.2,
+      "detectado_en": "2026-12-01T12:19:55.235-05:00",
+      "estado": "PROPUESTO",
+      "ficha": {
+        "equipo_id": "RACK-01",
+        "ubicacion": "LAB-02",
+        "cola_atencion": "Soporte de infraestructura"
+      },
+      "propuesta": {
+        "equipo_id": "RACK-01",
+        "temperatura_c": 31.2,
+        "resumen": "El equipo RACK-01 alcanzó 31,2 grados.",
+        "cola_atención": "Soporte de infraestructura"
+      },
+      "ticket": null
+    }
+  ],
+  "eventos": [
+    {
+      "num": 1,
+      "fecha_hora": "2026-12-01T12:19:55.235-05:00",
+      "incidente_id": "INC-001",
+      "equipo_id": "RACK-01",
+      "tipo": "INCIDENTE_ABIERTO",
+      "detalle": "LEC-20261201-121955-026156: 31.2 °C supera 30.0 °C"
+    },
+    {
+      "num": 2,
+      "fecha_hora": "2026-12-01T12:19:58.495-05:00",
+      "incidente_id": "INC-001",
+      "equipo_id": "RACK-01",
+      "tipo": "FICHA_RPA",
+      "detalle": "LAB-02 / Soporte de infraestructura"
+    },
+    {
+      "num": 3,
+      "fecha_hora": "2026-12-01T12:19:59.227-05:00",
+      "incidente_id": "INC-002",
+      "equipo_id": "RACK-99",
+      "tipo": "INCIDENTE_ABIERTO",
+      "detalle": "LEC-20261201-121958-996117: 31.2 °C supera 30.0 °C"
+    },
+    {
+      "num": 4,
+      "fecha_hora": "2026-12-01T12:20:01.505-05:00",
+      "incidente_id": "INC-002",
+      "equipo_id": "RACK-99",
+      "tipo": "EXCEPCION",
+      "detalle": "[rpa] Equipo inexistente en el catálogo: RACK-99"
+    },
+    {
+      "num": 5,
+      "fecha_hora": "2026-12-01T12:20:03.484-05:00",
+      "incidente_id": null,
+      "equipo_id": "RACK-03",
+      "tipo": "EXCEPCION",
+      "detalle": "[rpa] Ficha incompleta de RACK-03: falta cola_atencion"
+    },
+    {
+      "num": 6,
+      "fecha_hora": "2026-12-01T12:43:41.489-05:00",
+      "incidente_id": "INC-999",
+      "equipo_id": null,
+      "tipo": "EXCEPCION",
+      "detalle": "[agente] No está listo para aprobar: No existe el incidente INC-999"
+    },
+    {
+      "num": 7,
+      "fecha_hora": "2026-12-01T12:45:17.647-05:00",
+      "incidente_id": "INC-999",
+      "equipo_id": null,
+      "tipo": "EXCEPCION",
+      "detalle": "[agente] No está listo para aprobar: No existe el incidente INC-999"
+    },
+    {
+      "num": 8,
+      "fecha_hora": "2026-12-01T12:45:40.413-05:00",
+      "incidente_id": "INC-999",
+      "equipo_id": null,
+      "tipo": "EXCEPCION",
+      "detalle": "[agente] No está listo para aprobar: No existe el incidente INC-999"
+    },
+    {
+      "num": 9,
+      "fecha_hora": "2026-12-01T12:46:53.313-05:00",
+      "incidente_id": "INC-999",
+      "equipo_id": null,
+      "tipo": "EXCEPCION",
+      "detalle": "[agente] No está listo para aprobar: No existe el incidente INC-999"
+    },
+    {
+      "num": 10,
+      "fecha_hora": "2026-12-01T13:36:09.044-05:00",
+      "incidente_id": "INC-003",
+      "equipo_id": "RACK-01",
+      "tipo": "INCIDENTE_ABIERTO",
+      "detalle": "LEC-20261201-133608-757061: 31.2 °C supera 30.0 °C"
+    },
+    {
+      "num": 11,
+      "fecha_hora": "2026-12-01T13:36:11.381-05:00",
+      "incidente_id": "INC-003",
+      "equipo_id": "RACK-01",
+      "tipo": "FICHA_RPA",
+      "detalle": "LAB-02 / Soporte de infraestructura"
+    },
+    {
+      "num": 12,
+      "fecha_hora": "2026-12-01T13:36:33.179-05:00",
+      "incidente_id": "INC-003",
+      "equipo_id": "RACK-01",
+      "tipo": "PROPUESTA_IA",
+      "detalle": "El RAG-01 alcanzó 31,2 grados."
+    },
+    {
+      "num": 13,
+      "fecha_hora": "2026-12-01T13:37:22.340-05:00",
+      "incidente_id": "INC-003",
+      "equipo_id": "RACK-01",
+      "tipo": "EXCEPCION",
+      "detalle": "[ia] Ensayo: la transcripción dijo RAG-01 en lugar de rack 01 y el resumen repitió el error."
+    },
+    {
+      "num": 14,
+      "fecha_hora": "2026-12-01T13:37:49.254-05:00",
+      "incidente_id": "INC-004",
+      "equipo_id": "RACK-01",
+      "tipo": "INCIDENTE_ABIERTO",
+      "detalle": "LEC-20261201-133749-013432: 31.2 °C supera 30.0 °C"
+    },
+    {
+      "num": 15,
+      "fecha_hora": "2026-12-01T13:37:51.529-05:00",
+      "incidente_id": "INC-004",
+      "equipo_id": "RACK-01",
+      "tipo": "FICHA_RPA",
+      "detalle": "LAB-02 / Soporte de infraestructura"
+    },
+    {
+      "num": 16,
+      "fecha_hora": "2026-12-01T13:38:10.379-05:00",
+      "incidente_id": "INC-004",
+      "equipo_id": "RACK-01",
+      "tipo": "PROPUESTA_IA",
+      "detalle": "El equipo RACK-01 alcanzó 31,2 grados."
+    },
+    {
+      "num": 17,
+      "fecha_hora": "2026-12-01T13:38:30.753-05:00",
+      "incidente_id": "INC-001",
+      "equipo_id": "RACK-01",
+      "tipo": "PROPUESTA_IA",
+      "detalle": "El equipo RACK-01 alcanzó 31,2 grados."
+    },
+    {
+      "num": 18,
+      "fecha_hora": "2026-12-01T13:39:00.552-05:00",
+      "incidente_id": "INC-005",
+      "equipo_id": "RACK-01",
+      "tipo": "INCIDENTE_ABIERTO",
+      "detalle": "LEC-20261201-133900-357214: 31.2 °C supera 30.0 °C"
+    },
+    {
+      "num": 19,
+      "fecha_hora": "2026-12-01T13:39:01.996-05:00",
+      "incidente_id": "INC-005",
+      "equipo_id": "RACK-01",
+      "tipo": "FICHA_RPA",
+      "detalle": "LAB-02 / Soporte de infraestructura"
+    },
+    {
+      "num": 20,
+      "fecha_hora": "2026-12-01T13:39:09.663-05:00",
+      "incidente_id": "INC-005",
+      "equipo_id": "RACK-01",
+      "tipo": "PROPUESTA_IA",
+      "detalle": "El equipo RACK-01 alcanzó 31,2 grados."
+    }
+  ]
+}

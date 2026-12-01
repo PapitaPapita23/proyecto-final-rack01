@@ -1,0 +1,81 @@
+{
+  "fecha_hora": "2026-12-01T17:17:35-05:00",
+  "nota": "IA local real y voz sintética. No se creó ni cambió ningún incidente. No es el KPI.",
+  "resultados": [
+    {
+      "prueba": "Servicio responde",
+      "correcta": true,
+      "segundos": 0.2,
+      "resultado": "HTTP 200"
+    },
+    {
+      "prueba": "Formulario de n8n responde",
+      "correcta": true,
+      "segundos": 2.4,
+      "resultado": "HTTP 200"
+    },
+    {
+      "prueba": "API de chat responde",
+      "correcta": true,
+      "segundos": 0.2,
+      "resultado": "HTTP 200"
+    },
+    {
+      "prueba": "API de audio responde",
+      "correcta": true,
+      "segundos": 0.2,
+      "resultado": "HTTP 200"
+    },
+    {
+      "prueba": "Bot: consulta RACK-01 en el catálogo",
+      "correcta": true,
+      "segundos": 5.7,
+      "resultado": "LAB-02 / Soporte de infraestructura"
+    },
+    {
+      "prueba": "Audio: transcribe la voz sintética",
+      "correcta": true,
+      "segundos": 7.0,
+      "resultado": "El rack 01 llegó a 31,2 grados."
+    },
+    {
+      "prueba": "IA: cadena completa con la transcripción",
+      "correcta": true,
+      "segundos": 8.7,
+      "resultado": {
+        "propuesta": {
+          "equipo_id": "RACK-01",
+          "temperatura_c": 31.2,
+          "resumen": "El equipo RACK-01 alcanzó 31,2 grados.",
+          "cola_atención": "Soporte de infraestructura"
+        },
+        "clasificacion": {
+          "prioridad": "media",
+          "motivo": "El equipo RACK-01 alcanzó 31,2 grados."
+        },
+        "accion_sugerida": "Revisar y ajustar el sistema de refrigeración del equipo RACK-01."
+      }
+    },
+    {
+      "prueba": "Control: nota sobre RACK-02",
+      "correcta": true,
+      "segundos": 0.0,
+      "resultado": "La nota menciona otro equipo; el incidente es de RACK-01"
+    },
+    {
+      "prueba": "Ticket de INC-004 sin aprobación",
+      "correcta": true,
+      "segundos": 0.4,
+      "resultado": "HTTP 409: El estado es PROPUESTO y se esperaba APROBADO"
+    },
+    {
+      "prueba": "Lecturas, incidentes y eventos sin cambios",
+      "correcta": true,
+      "resultado": {
+        "lecturas": "10 antes y 10 después",
+        "incidentes": "5 antes y 5 después",
+        "eventos": "20 antes y 20 después"
+      }
+    }
+  ]
+}

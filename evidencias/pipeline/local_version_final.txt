@@ -1,0 +1,139 @@
+Pipeline local - 2026-12-01T17:15:17-05:00
+
+=== 1. Pruebas ===
+============================= test session starts =============================
+platform win32 -- Python 3.13.2, pytest-9.2.0, pluggy-1.7.0 -- <entorno>\Scripts\python.exe
+rootdir: <proyecto>
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 37 items
+
+tests/test_ia.py::test_cadena_usa_la_salida_de_cada_paso PASSED          [  2%]
+tests/test_ia.py::test_respuesta_incorrecta_detiene_la_cadena[mala0] PASSED [  5%]
+tests/test_ia.py::test_respuesta_incorrecta_detiene_la_cadena[mala1] PASSED [  8%]
+tests/test_ia.py::test_respuesta_incorrecta_detiene_la_cadena[mala2] PASSED [ 10%]
+tests/test_ia.py::test_respuesta_incorrecta_detiene_la_cadena[mala3] PASSED [ 13%]
+tests/test_ia.py::test_sin_ficha_no_se_llama_a_la_ia PASSED              [ 16%]
+tests/test_ia.py::test_la_nota_no_puede_cerrar_su_etiqueta PASSED        [ 18%]
+tests/test_ia.py::test_las_variantes_comparten_reglas_y_no_incluyen_la_respuesta PASSED [ 21%]
+tests/test_ia.py::test_nota_contradictoria_se_rechaza_sin_llamar_a_la_ia[El rack RACK-02 lleg\xf3 a 31,2 grados.] PASSED [ 24%]
+tests/test_ia.py::test_nota_contradictoria_se_rechaza_sin_llamar_a_la_ia[El rack 2 lleg\xf3 a 31.2 \xb0C] PASSED [ 27%]
+tests/test_ia.py::test_nota_contradictoria_se_rechaza_sin_llamar_a_la_ia[RACK-01 y RACK-02 est\xe1n calientes] PASSED [ 29%]
+tests/test_ia.py::test_nota_contradictoria_se_rechaza_sin_llamar_a_la_ia[El rack RACK-01 lleg\xf3 a 35 grados] PASSED [ 32%]
+tests/test_ia.py::test_nota_contradictoria_se_rechaza_sin_llamar_a_la_ia[El RAG-01 lleg\xf3 a 31,2 grados.] PASSED [ 35%]
+tests/test_ia.py::test_nota_coherente_se_acepta[El rack RACK-01 lleg\xf3 a 31,2 grados.] PASSED [ 37%]
+tests/test_ia.py::test_nota_coherente_se_acepta[El rack 01 lleg\xf3 a 31,2 grados.] PASSED [ 40%]
+tests/test_ia.py::test_nota_coherente_se_acepta[rack 1 a 31.2\xb0] PASSED [ 43%]
+tests/test_ia.py::test_nota_coherente_se_acepta[Hace mucho calor en el laboratorio] PASSED [ 45%]
+tests/test_ia.py::test_nota_coherente_se_acepta[El RACK-01 de LAB-02 lleg\xf3 a 31,2 grados] PASSED [ 48%]
+tests/test_ia.py::test_resumen_incorrecto_de_la_ia_se_rechaza[El RAG-01 alcanz\xf3 31,2 grados.] PASSED [ 51%]
+tests/test_ia.py::test_resumen_incorrecto_de_la_ia_se_rechaza[El RACK-02 alcanz\xf3 31,2 grados.] PASSED [ 54%]
+tests/test_servicio.py::test_30_grados_no_dispara_alerta PASSED          [ 56%]
+tests/test_servicio.py::test_31_2_grados_si_dispara_alerta PASSED        [ 59%]
+tests/test_servicio.py::test_p01_27_grados_solo_queda_en_historial PASSED [ 62%]
+tests/test_servicio.py::test_cinco_lecturas_generan_un_solo_incidente PASSED [ 64%]
+tests/test_servicio.py::test_reintento_no_duplica_y_cambio_de_datos_se_rechaza PASSED [ 67%]
+tests/test_servicio.py::test_dos_alertas_conservan_su_propia_lectura PASSED [ 70%]
+tests/test_servicio.py::test_flujo_completo_mantiene_los_ids PASSED      [ 72%]
+tests/test_servicio.py::test_rechazo_impide_el_ticket PASSED             [ 75%]
+tests/test_servicio.py::test_nunca_se_usa_la_ficha_de_otro_equipo PASSED [ 78%]
+tests/test_servicio.py::test_p03_excepcion_deriva_a_revision PASSED      [ 81%]
+tests/test_servicio.py::test_json_de_ia_incorrecto_se_rechaza[cambio0] PASSED [ 83%]
+tests/test_servicio.py::test_json_de_ia_incorrecto_se_rechaza[cambio1] PASSED [ 86%]
+tests/test_servicio.py::test_json_de_ia_incorrecto_se_rechaza[cambio2] PASSED [ 89%]
+tests/test_servicio.py::test_json_de_ia_incorrecto_se_rechaza[cambio3] PASSED [ 91%]
+tests/test_servicio.py::test_json_de_ia_incorrecto_se_rechaza[cambio4] PASSED [ 94%]
+tests/test_servicio.py::test_excepcion_de_incidente_desconocido_queda_registrada PASSED [ 97%]
+tests/test_servicio.py::test_catalogo_solo_acepta_id_exacto_y_escapa_html PASSED [100%]
+
+============================= 37 passed in 4.58s ==============================
+[OK] 1. Pruebas
+
+=== 2. Seguridad (Bandit) ===
+[tester]	WARNING	nosec encountered (B603), but no failed test on file scripts\caso_automatizado.py:78
+[tester]	WARNING	nosec encountered (B603), but no failed test on file scripts\caso_automatizado.py:78
+[OK] 2. Seguridad (Bandit)
+
+=== 3. IaC: formato ===
+[OK] 3. IaC: formato
+
+=== 3. IaC: inicio ===
+
+Initializing the backend...
+
+Initializing provider plugins...
+- Reusing previous version of hashicorp/local from the dependency lock file
+- Using previously-installed hashicorp/local v2.9.1
+
+OpenTofu has been successfully initialized!
+
+You may now begin working with OpenTofu. Try running "tofu plan" to see
+any changes that are required for your infrastructure. All OpenTofu commands
+should now work.
+
+If you ever set or change modules or backend configuration for OpenTofu,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+[OK] 3. IaC: inicio
+
+=== 3. IaC: validacion ===
+Success! The configuration is valid.
+[OK] 3. IaC: validacion
+
+=== 3. IaC: plan ===
+
+OpenTofu used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+OpenTofu will perform the following actions:
+
+  # local_file.configuracion will be created
+  + resource "local_file" "configuracion" {
+      + content              = <<-EOT
+            UMBRAL_TEMPERATURA_C=30
+            ZONA_HORARIA=America/Lima
+        EOT
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0644"
+      + filename             = "./generado/servicio.env"
+      + id                   = (known after apply)
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + archivo_configuracion = "./generado/servicio.env"
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so OpenTofu can't
+guarantee to take exactly these actions if you run "tofu apply" now.
+[OK] 3. IaC: plan
+
+=== 3. Compose ===
+[OK] 3. Compose
+
+=== 3. Esquema del workflow ===
+ok -- validation done
+[OK] 3. Esquema del workflow
+
+=== 4. Construir la imagen ===
+sha256:eae1552dff91ab9c8c7883af949327be3a385009c460edf65422fb600beaea75
+[OK] 4. Construir la imagen
+
+=== 4. Despliegue simulado ===
+{"estado": "ok", "umbral_c": 30.0, "zona_horaria": "America/Lima"}
+30.0 grados: {"lectura_id": "DEP-1", "alerta": false, "incidente_id": null, "duplicada": false}
+31.2 grados: {"lectura_id": "DEP-2", "alerta": true, "incidente_id": "INC-001", "duplicada": false}
+Despliegue simulado correcto: rack01-servicio:local
+[OK] 4. Despliegue simulado
+
+PIPELINE CORRECTO: pasaron los controles y se hizo el despliegue simulado.

@@ -12,6 +12,8 @@ Sensor simulado --HTTP--> Servicio + SQLite --> Tablero
                 Chatbot (nota de voz o texto -> JSON validado)
 ```
 
+**Más información:** [documentación técnica](docs/DOCUMENTACION_TECNICA.md) y [plan y resultados de las pruebas](docs/PRUEBAS.md).
+
 ## Qué se necesita
 
 | Para | Hace falta |
@@ -104,7 +106,7 @@ Las credenciales se quedan en n8n y no se incluyen en el archivo exportado.
 .\.venv\Scripts\python -m rpa.bot --incidente INC-001 --visible
 ```
 ```powershell
-.\.venv\Scripts\python -m streamlit run chatbot/app.py
+.\.venv\Scripts\python -m streamlit run chatbot/app.py --server.address 127.0.0.1
 ```
 
 En el chatbot graben «El rack RACK-01 llegó a 31,2 grados», revisen el JSON y envíen la propuesta. Después abran el formulario de n8n, escriban `INC-001` y registren la decisión.
@@ -202,6 +204,7 @@ docker compose --env-file infra/generado/servicio.env up -d
 | `ia/`, `chatbot/` | Prompts, cadena, comparación y chatbot |
 | `agente/` | Flujo exportado de n8n |
 | `infra/` | IaC con OpenTofu |
+| `docs/` | Documentación técnica, pruebas y diagrama |
 | `kpi/` | Medición y cálculo |
 | `evidencias/` | Resultados reales de las ejecuciones |
 
