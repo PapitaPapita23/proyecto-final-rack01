@@ -303,7 +303,7 @@
       "parameters": {
         "operation": "completion",
         "completionTitle": "=Ticket {{ $json.ticket.ticket_id }} creado",
-        "completionMessage": "={{ $json.incidente_id }} · {{ $json.equipo_id }} · {{ $json.ticket['cola_atención'] }}",
+        "completionMessage": "={{ $json.incidente_id }} · {{ $json.equipo_id }} · {{ $json.ticket['cola_atención'] }}<br><br><a href=\"/form/ticket-rack\">← Volver al inicio</a>",
         "options": {}
       }
     },
@@ -320,7 +320,7 @@
       "parameters": {
         "operation": "completion",
         "completionTitle": "Propuesta rechazada",
-        "completionMessage": "La decisión quedó registrada y no se creó ningún ticket.",
+        "completionMessage": "La decisión quedó registrada y no se creó ningún ticket.<br><br><a href=\"/form/ticket-rack\">← Volver al inicio</a>",
         "options": {}
       }
     },
@@ -361,7 +361,7 @@
       "parameters": {
         "operation": "completion",
         "completionTitle": "={{ $json.registrada ? 'Excepción registrada' : 'Sin cambios' }}",
-        "completionMessage": "={{ $json.registrada ? 'No se creó ningún ticket. El caso requiere revisión.' : $json.detail }}",
+        "completionMessage": "={{ $json.registrada ? 'No se creó ningún ticket. El caso requiere revisión.' : $json.detail }}<br><br><a href=\"/form/ticket-rack\">← Volver al inicio</a>",
         "options": {}
       }
     },
@@ -412,7 +412,7 @@
       "parameters": {
         "operation": "completion",
         "completionTitle": "Sin cambios: el agente no consultó",
-        "completionMessage": "El agente respondió sin usar su herramienta. El incidente no cambió. Vuelva a intentarlo.",
+        "completionMessage": "El agente respondió sin usar su herramienta. El incidente no cambió. Vuelva a intentarlo.<br><br><a href=\"/form/ticket-rack\">← Volver al inicio</a>",
         "options": {}
       }
     }
