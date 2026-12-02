@@ -16,7 +16,7 @@ Prototipo de monitoreo de temperatura de RACK-01. Resultados del 1 de diciembre 
 | Bloqueo del pipeline | Correcto en local y en GitHub | `evidencias/pipeline/` |
 | KPI | **Sin medir: 0 de 3 casos manuales y 0 de 3 automatizados** | `kpi/medir.py` |
 
-**No se entrega el video de respaldo que menciona la guía.** El respaldo son las capturas, los registros y las salidas de `evidencias/`. El flujo se mostrará en vivo.
+**Video de respaldo:** [Final_Mija_Sebastian.mp4](https://drive.google.com/file/d/1WPSN1CUKX1x11WJP-Mk-uoJ2DfzxLwRw/view), de 7:29. Dura más que el máximo de 4 minutos de la guía; la demostración empieza en 3:38. El índice y lo que no muestra están en `evidencias/video/README.md`.
 
 ## 2. Entorno
 
@@ -191,16 +191,17 @@ Salvo que se indique otra carpeta, las evidencias están en `evidencias/`.
 
 ## 9. Incidentes registrados
 
-| ID | Origen | Estado a las 18:21 del 1 de diciembre | Ticket |
+| ID | Origen | Estado a las 20:30 del 1 de diciembre | Ticket |
 |---|---|---|---|
 | INC-001 | P02, aprobado a nombre de Sebastian | `TICKET_CREADO` | TCK-002 |
 | INC-002 | P03, con RACK-99 | `EN_REVISION` | No |
 | INC-003 | Ensayo con el error RAG-01 | `EN_REVISION` | No |
-| INC-004 | Ensayo después de la corrección | `PROPUESTO` | No |
+| INC-004 | Ensayo después de la corrección. Aprobado en el chatbot durante el video | `TICKET_CREADO` | TCK-003 |
 | INC-005 | Prueba del asistente, sin abrir n8n | `PROPUESTO` | No |
 | INC-006 | Prueba en Chrome, aprobado por un script | `TICKET_CREADO` | TCK-001 |
 | INC-007 | Prueba en Chrome, rechazado por un script | `RECHAZADO` | No |
 | INC-008 | Prueba en Chrome, con RACK-99 | `EN_REVISION` | No |
+| INC-009 | Video: 30,1 °C. n8n registró una excepción porque no tenía ficha | `EN_REVISION` | No |
 
 **Ninguno de estos incidentes sirve para el KPI.** Los datos completos están en `evidencias/estado_actual.json`. También hay 4 excepciones de INC-999, un ID que no existe y se usó para probar el agente. Dos son de intentos no válidos. Se conservaron y se explican en `evidencias/n8n/prueba_modelo_local.md`.
 
@@ -250,5 +251,5 @@ La herramienta de medición está lista y no calcula el KPI si faltan datos. **T
 | Aprobación humana y ticket | `evidencias/p02/aprobacion_y_ticket.json`, `evidencias/p02/3_tablero_aprobacion_y_ticket.png` | Hecho con INC-001 y TCK-002. Sin inicio de sesión que compruebe la identidad |
 | Mismos ID en el flujo | `test_flujo_completo_mantiene_los_ids`, `evidencias/p02/`, `evidencias/prueba_tecnica_aislada/`, `evidencias/navegador/` | Hecho: coinciden en INC-001, desde la lectura hasta TCK-002 |
 | KPI | `kpi/medir.py` | **Sin medir** |
-| Video de respaldo | No se entrega | **No incluido** |
+| Video de respaldo | `evidencias/video/README.md` y enlace en el informe | Entregado. Dura 7:29 |
 | Aportes de los integrantes | Sección 7.2 del informe | Incluido: un solo integrante |
